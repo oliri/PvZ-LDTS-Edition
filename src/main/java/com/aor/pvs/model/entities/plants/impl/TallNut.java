@@ -1,6 +1,14 @@
 package com.aor.pvs.model.entities.plants.impl;
 
+import com.aor.pvs.model.arena.Position;
 import com.aor.pvs.model.entities.plants.DefensivePlant;
 
 public class TallNut extends DefensivePlant {
+    private static final int MAX_HEALTH = 800;
+    private static final int COST = 125;
+    private static final long COOLDOWN = 30000; // 30 seconds
+
+    public TallNut(Position position) {
+        super(position, MAX_HEALTH, COST, COOLDOWN);
+    }
 }
