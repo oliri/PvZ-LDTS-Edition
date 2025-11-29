@@ -1,4 +1,4 @@
-package com.aor.pvs.model;
+package com.aor.pvs.model.arena;
 
 public class Position {
     private int x;
