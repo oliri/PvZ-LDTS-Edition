@@ -5,7 +5,6 @@ import com.aor.pvs.model.entities.GameEntity;
 public class LawnMower extends GameEntity {
     private boolean used;
     private boolean active;
-    private int speed = 5; // Fast movement when activated
 
     public LawnMower(Position position) {
         super(position);
@@ -25,24 +24,15 @@ public class LawnMower extends GameEntity {
         if (!used) {
             this.active = true;
             this.used = true;
+            // LawnMower starts moving and killing zombies
         }
     }
 
     @Override
     public void update(long deltaTime) {
-        if (active && alive) {
-            // Move lawnmower to the right
-            position.setX(position.getX() + speed);
-
-            // Lawnmower disappears when it reaches the end
-            if (position.getX() > 10) {
-                this.alive = false;
-                this.active = false;
-            }
+        if (active) {
+            // LawnMower moves right when activated
+            position.setX(position.getX() + 1);
         }
-    }
-
-    public int getSpeed() {
-        return speed;
     }
 }
