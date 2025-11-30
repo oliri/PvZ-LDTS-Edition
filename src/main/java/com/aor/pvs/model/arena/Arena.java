@@ -1,43 +1,73 @@
 package com.aor.pvs.model.arena;
 
-import com.aor.pvs.controller.CollisionController;
 import com.aor.pvs.model.entities.plants.Plant;
-import com.aor.pvs.model.entities.projectiles.Projectile;
-import com.aor.pvs.model.entities.zombies.Zombie;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Arena {
-    private static final int default_lanes = 5;
-    private static final int default_columns = 9;
+    private final int width;
+    private final int height;
+    private final List<Lane> lanes;
+    private final List<Sun> suns;
 
-    private int width; // Number of columns
-    private int height; // Number of lanes
-    private List<Lane> lanes;
-    private CollisionController collisionController;
-
-    public Arena() {
-        this(default_columns, default_lanes);
-    }
-
-    public Arena(int width, int height) {
-        this(width, height, new CollisionController());
-    }
-
-    public Arena(int width, int height, CollisionController collisionController) {
+    public Arena(int width, int height, int numLanes) {
         this.width = width;
         this.height = height;
         this.lanes = new ArrayList<>();
-        this.collisionController = collisionController;
+        this.suns = new ArrayList<>();
 
-        initializeLanes();
+        // Initialize lanes with lawnmowers
+        for (int i = 0; i < numLanes; i++) {
+            Position lawnMowerPos = new Position(0, i);
+            lanes.add(new Lane(i, lawnMowerPos));
+        }
     }
 
-    private void initializeLanes() {
-        for (int i = 0; i < height; i++) {
-            lanes.add(new Lane(i));
+    public boolean canPlacePlant(Position position) {
+        if (position.getX() < 0 || position.getX() >= width)
+            return false;
+        if (position.getY() < 0 || position.getY() >= lanes.size())
+            return false;
+
+        Lane lane = lanes.get(position.getY());
+        return lane.getPlantAt(position) == null;
+    }
+
+    public void placePlant(Plant plant, Position position) {
+        if (!canPlacePlant(position)) {
+            throw new IllegalArgumentException("Cannot place plant at position: " + position);
         }
+        Lane lane = lanes.get(position.getY());
+        lane.addPlant(plant);
+    }
+
+    public void removePlant(Position position) {
+        Lane lane = lanes.get(position.getY());
+        Plant plant = lane.getPlantAt(position);
+        if (plant != null) {
+            lane.removePlant(plant);
+        }
+    }
+
+    public void addSun(Sun sun) {
+        suns.add(sun);
+    }
+
+    public void removeSun(Sun sun) {
+        suns.remove(sun);
+    }
+
+    public List<Lane> getLanes() {
+        return lanes;
+    }
+
+    public Lane getLane(int index) {
+        return lanes.get(index);
+    }
+
+    public List<Sun> getSuns() {
+        return suns;
     }
 
     public int getWidth() {
@@ -48,82 +78,7 @@ public class Arena {
         return height;
     }
 
-    public Lane getLane(int index) {
-        if (index >= 0 && index < lanes.size()) {
-            return lanes.get(index);
-        }
-        return null;
-    }
-
-    public List<Lane> getLanes() {
-        return new ArrayList<>(lanes);
-    }
-
-    public boolean canPlacePlant(Position position, int laneIndex) {
-        // Check if position is within bounds
-        if (position.getX() < 0 || position.getX() >= width ||
-                laneIndex < 0 || laneIndex >= height) {
-            return false;
-        }
-
-        // Check if lane doesn't have a plant at that position
-        Lane lane = getLane(laneIndex);
-        if (lane != null) {
-            return !lane.hasPlantAt(position);
-        }
-
-        return false;
-    }
-
-    public void placePlant(Plant plant, int laneIndex) {
-        Lane lane = getLane(laneIndex);
-        if (lane != null) {
-            lane.addPlant(plant);
-        }
-    }
-
-    public void spawnZombie(Zombie zombie, int laneIndex) {
-        Lane lane = getLane(laneIndex);
-        if (lane != null) {
-            lane.addZombie(zombie);
-        }
-    }
-
-    public void spawnProjectile(Projectile projectile, int laneIndex) {
-        Lane lane = getLane(laneIndex);
-        if (lane != null) {
-            lane.addProjectile(projectile);
-        }
-    }
-
-    public void update(long deltaTime) {
-        // Update entities in all lanes
-        for (Lane lane : lanes) {
-            lane.updateEntities(deltaTime);
-        }
-
-        // Check collisions using CollisionController
-        for (Lane lane : lanes) {
-            collisionController.checkCollisions(lane);
-        }
-
-        // Remove dead entities
-        for (Lane lane : lanes) {
-            lane.removeDeadEntities();
-        }
-    }
-
-    public boolean hasZombieReachedEnd() {
-        for (Lane lane : lanes) {
-            for (Zombie zombie : lane.getZombies()) {
-                if (zombie.getPosition().getX() <= 0 && zombie.isAlive()) {
-                    // Check if lawnmower is still available
-                    if (lane.getLawnMower().isUsed()) {
-                        return true; // No lawnmower to save us!
-                    }
-                }
-            }
-        }
-        return false;
+    public int getNumLanes() {
+        return lanes.size();
     }
 }
