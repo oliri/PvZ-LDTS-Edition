@@ -1,6 +1,6 @@
 # Plants vs. Zombies : LDTS EDITION
 
-**LDTS 2024/2025** - Group t12g09
+**LDTS 2025/2026** - Group t12g09
 
 A tower defense game implementation in Java with terminal-based graphics using Lanterna.
 
@@ -10,11 +10,15 @@ A tower defense game implementation in Java with terminal-based graphics using L
 
 Defend your lawn against waves of zombies by strategically placing plants. Manage sun resources, choose the right plants, and survive 10 increasingly difficult waves.
 
-![Game Grid](imgs/gridIdea.jpg)
-*Game grid showing the 9×5 arena with lawnmowers as last line of defense*
+<div align="center">
+  <img src="imgs/gridIdea.jpg" alt="Game Grid" width="600"/>
+  <p><em>Game grid showing the 9×5 arena with lawnmowers as last line of defense</em></p>
+</div>
 
-![Plant Selection](imgs/hotbarIdea.jpg)
-*Plant hotbar showing available plants and costs*
+<div align="center">
+  <img src="imgs/hotbarIdea.jpg" alt="Plant Selection" width="500"/>
+  <p><em>Plant hotbar showing available plants and costs</em></p>
+</div>
 
 ---
 
@@ -235,12 +239,36 @@ classDiagram
 
 ## Testing
 
-Unit tests cover:
-- Game state management
-- Arena and lane logic
-- Entity behavior
-- Lawnmower mechanics
+Comprehensive unit test suite covering core game mechanics:
 
+### Test Coverage
+
+<div align="center">
+  <img src="imgs/testPackages.png" alt="Test Packages" width="700"/>
+  <p><em>Test organization by package structure</em></p>
+</div>
+
+<div align="center">
+  <img src="imgs/testClasses.png" alt="Test Classes" width="700"/>
+  <p><em>Individual test classes and methods (26 tests total)</em></p>
+</div>
+
+**Test Suites:**
+- `GameStateTest` - Sun management, game phases, win/lose conditions
+- `ArenaTest` - Grid initialization, bounds checking, lawnmower verification  
+- `LaneTest` - Entity management, plant placement
+- `LawnMowerTest` - Activation mechanics, movement, single-use validation
+- `EntityTest` - Plant/Zombie behavior, damage system
+
+**All tests passing** ✅
+
+---
+
+## Evaluation
+
+- Henrique Oliveira - up202403883@up.pt - 50%
+- Rodrigo Pina - up202404436@up.pt - 50%
+  
 ---
 
 **FEUP - Faculdade de Engenharia da Universidade do Porto**  
