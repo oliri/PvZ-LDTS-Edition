@@ -14,7 +14,6 @@ import java.util.Map;
 
 public class SpriteImageLoader {
     private final Map<String, BufferedImage> spriteCache;
-    private static final char PIXEL_CHAR = '█';
 
     public SpriteImageLoader() {
         this.spriteCache = new HashMap<>();
@@ -43,34 +42,42 @@ public class SpriteImageLoader {
     }
 
     public void drawSprite(TextGraphics graphics, BufferedImage sprite, int screenX, int screenY) {
-        if (sprite == null) return;
+        if (sprite == null)
+            return;
 
         int width = sprite.getWidth();
         int height = sprite.getHeight();
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                int rgb = sprite.getRGB(x, y);
-                
+                int a = sprite.getRGB(x, y);
+
+                // Extract alpha and RGB components
+                int alpha = (a >> 24) & 0xff;
+                int red = (a >> 16) & 255;
+                int green = (a >> 8) & 255;
+                int blue = a & 255;
+
                 // Skip transparent pixels
-                int alpha = (rgb >> 24) & 0xFF;
-                if (alpha < 128) continue;
+                if (alpha == 0)
+                    continue;
 
-                // Extract RGB components
-                int r = (rgb >> 16) & 0xFF;
-                int g = (rgb >> 8) & 0xFF;
-                int b = rgb & 0xFF;
+                // Create solid color pixel using space character with colored background
+                TextColor color = new TextColor.RGB(red, green, blue);
+                com.googlecode.lanterna.TextCharacter c = new com.googlecode.lanterna.TextCharacter(
+                        ' ',
+                        color, // foreground
+                        color // background (same as foreground for solid pixel)
+                );
 
-                // Set color and draw pixel
-                graphics.setForegroundColor(new TextColor.RGB(r, g, b));
-                graphics.putString(screenX + x, screenY + y, String.valueOf(PIXEL_CHAR));
+                graphics.setCharacter(screenX + x, screenY + y, c);
             }
         }
     }
 
     private BufferedImage createPlaceholder(int width, int height) {
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        
+
         // Create simple colored square as placeholder
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -81,7 +88,7 @@ public class SpriteImageLoader {
                 }
             }
         }
-        
+
         return img;
     }
 
