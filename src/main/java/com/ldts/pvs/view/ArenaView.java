@@ -13,8 +13,8 @@ public class ArenaView {
     private final SunRenderer sunRenderer;
     private final LawnMowerRenderer lawnMowerRenderer;
 
-    private static final int TILE_WIDTH = 32; // 32x32 sprites
-    private static final int TILE_HEIGHT = 32;
+    private static final int TILE_WIDTH = 16; // Downscaled sprites 16x16
+    private static final int TILE_HEIGHT = 16; // Very compact to fit 5 lanes
     private static final int GRID_START_X = 10;
     private static final int GRID_START_Y = 5;
 
@@ -33,20 +33,40 @@ public class ArenaView {
     }
 
     private void drawGrid(TextGraphics graphics, Arena arena) {
-        // Draw lawn grid
+        // Draw lawn grid background lines
         graphics.setForegroundColor(TextColor.ANSI.GREEN);
 
+        // Horizontal lines (lanes) - draw every other line for visibility
         for (int row = 0; row < arena.getNumLanes(); row++) {
-            for (int col = 0; col < 9; col++) {
-                int x = GRID_START_X + (col * TILE_WIDTH);
-                int y = GRID_START_Y + (row * TILE_HEIGHT);
+            int y = GRID_START_Y + (row * TILE_HEIGHT);
 
-                // Draw tile border (optional - can remove for cleaner look)
-                if (col == 0 || row == 0) {
-                    graphics.setForegroundColor(TextColor.ANSI.GREEN_BRIGHT);
-                } else {
-                    graphics.setForegroundColor(TextColor.ANSI.GREEN);
+            // Draw thicker horizontal lane separator (every 2 lines)
+            for (int offset = 0; offset < 2; offset++) {
+                for (int x = GRID_START_X; x < GRID_START_X + (9 * TILE_WIDTH); x++) {
+                    graphics.putString(x, y + offset, "-");
                 }
+            }
+
+            // Draw lane number on left
+            graphics.setForegroundColor(TextColor.ANSI.YELLOW);
+            graphics.putString(2, y + 8, "L" + (row + 1));
+            graphics.setForegroundColor(TextColor.ANSI.GREEN);
+        }
+
+        // Draw bottom border (thicker)
+        int bottomY = GRID_START_Y + (arena.getNumLanes() * TILE_HEIGHT);
+        for (int offset = 0; offset < 2; offset++) {
+            for (int x = GRID_START_X; x < GRID_START_X + (9 * TILE_WIDTH); x++) {
+                graphics.putString(x, bottomY + offset, "-");
+            }
+        }
+
+        // Vertical lines (columns)
+        for (int col = 0; col <= 9; col++) {
+            int x = GRID_START_X + (col * TILE_WIDTH);
+
+            for (int y = GRID_START_Y; y < bottomY; y++) {
+                graphics.putString(x, y, "|");
             }
         }
     }

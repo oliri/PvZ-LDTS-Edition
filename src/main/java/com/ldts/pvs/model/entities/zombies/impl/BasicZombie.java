@@ -9,6 +9,9 @@ public class BasicZombie extends Zombie {
     private static final int SPEED = 1;
 
     public BasicZombie(Position position) {
-        super(position, MAX_HEALTH, DAMAGE, SPEED);
+        super(position,
+                100, // health
+                2, // damage (reduced from 10 for balanced gameplay)
+                1); // speed
     }
 }

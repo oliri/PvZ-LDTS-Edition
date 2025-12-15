@@ -63,6 +63,33 @@ public class GameController {
         }
     }
 
+    public void processInput(com.ldts.pvs.view.LanternaGui gui) {
+        // Handle keyboard - process ALL pending keys
+        try {
+            com.googlecode.lanterna.input.KeyStroke key;
+            while ((key = gui.getNextAction()) != null) {
+                if (key.getKeyType() == com.googlecode.lanterna.input.KeyType.Character) {
+                    inputController.handleKeyPress(key.getCharacter());
+                }
+            }
+        } catch (Exception e) {
+            // Ignore
+        }
+
+        // Handle mouse
+        java.awt.event.MouseEvent mouseEvent = gui.pollMouseEvent();
+        if (mouseEvent != null) {
+            // Font size 10 monospaced ≈ 6 pixels wide, 12 pixels tall
+            int charX = mouseEvent.getX() / 6;
+            int charY = mouseEvent.getY() / 12;
+
+            System.out.println("Mouse click: pixel(" + mouseEvent.getX() + "," + mouseEvent.getY() +
+                    ") → char(" + charX + "," + charY + ")");
+
+            inputController.handleMouseClick(charX, charY);
+        }
+    }
+
     private void updatePlaying(long deltaTime) {
         // Update wave controller
         waveController.update(System.currentTimeMillis());

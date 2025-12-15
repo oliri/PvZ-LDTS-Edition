@@ -16,17 +16,22 @@ public abstract class EntityRenderer<T extends GameEntity> {
         this.useSprites = true; // Set to false to use placeholders only
     }
 
-    public void render(TextGraphics graphics, T entity, int x, int y) {
+    public void render(TextGraphics graphics, T entity, int screenX, int screenY) {
+        BufferedImage sprite = null;
         if (useSprites) {
-            BufferedImage sprite = loadSprite(entity);
-            if (sprite != null) {
-                spriteLoader.drawSprite(graphics, sprite, x, y);
-                return;
-            }
+            sprite = loadSprite(entity);
         }
 
-        // Fallback to placeholder
-        renderPlaceholder(graphics, entity, x, y);
+        if (sprite != null) {
+            // Bottom-align sprites: taller sprites should align with ground
+            int spriteHeight = sprite.getHeight();
+            int adjustedY = screenY + 16 - spriteHeight; // 16 = TILE_HEIGHT
+
+            spriteLoader.drawSprite(graphics, sprite, screenX, adjustedY);
+        } else {
+            // Fallback to placeholder at bottom of tile
+            renderPlaceholder(graphics, entity, screenX, screenY + 16 - 8); // Placeholder at bottom
+        }
     }
 
     protected abstract BufferedImage loadSprite(T entity);

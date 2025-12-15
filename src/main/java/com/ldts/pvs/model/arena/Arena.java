@@ -25,7 +25,8 @@ public class Arena {
     }
 
     public boolean canPlacePlant(Position position) {
-        if (position.getX() < 0 || position.getX() >= width)
+        // Block lawnmower column (x=0)
+        if (position.getX() <= 0 || position.getX() >= width)
             return false;
         if (position.getY() < 0 || position.getY() >= lanes.size())
             return false;

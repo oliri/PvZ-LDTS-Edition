@@ -28,16 +28,28 @@ public class SpriteImageLoader {
             InputStream is = getClass().getClassLoader().getResourceAsStream(path);
             if (is == null) {
                 System.err.println("Sprite not found: " + path);
-                return createPlaceholder(32, 32);
+                return createPlaceholder(16, 16);
             }
 
-            BufferedImage image = ImageIO.read(is);
-            spriteCache.put(path, image);
-            return image;
+            BufferedImage original = ImageIO.read(is);
+
+            // Downscale 2x (32x32 → 16x16) to fit in tiles
+            int newWidth = original.getWidth() / 2;
+            int newHeight = original.getHeight() / 2;
+
+            BufferedImage scaled = new BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_ARGB);
+            java.awt.Graphics2D g2d = scaled.createGraphics();
+            g2d.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
+                    java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g2d.drawImage(original, 0, 0, newWidth, newHeight, null);
+            g2d.dispose();
+
+            spriteCache.put(path, scaled);
+            return scaled;
 
         } catch (IOException e) {
             System.err.println("Error loading sprite: " + path);
-            return createPlaceholder(32, 32);
+            return createPlaceholder(16, 16);
         }
     }
 

@@ -21,7 +21,7 @@ public class ZombieRenderer extends EntityRenderer<Zombie> {
 
     @Override
     protected void renderPlaceholder(TextGraphics graphics, Zombie zombie, int x, int y) {
-        String symbol = "Z";
+        String symbol = "█"; // Filled block instead of 'Z'
         String color = getZombieColor(zombie);
         drawPlaceholder(graphics, x, y, symbol, color);
     }
