@@ -9,7 +9,7 @@ public class Sunflower extends GeneratorPlant {
     private static final int COST = 50;
     private static final long COOLDOWN = 7500;
     private static final int GENERATE_AMOUNT = 50;
-    private static final long GENERATE_RATE = 24000; // Every 24 seconds
+    private static final long GENERATE_RATE = 18000; // Every 18 seconds
 
     public Sunflower(Position position) {
         super(position, MAX_HEALTH, COST, COOLDOWN, GENERATE_AMOUNT, GENERATE_RATE);

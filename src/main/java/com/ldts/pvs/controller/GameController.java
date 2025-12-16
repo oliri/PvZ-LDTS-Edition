@@ -132,11 +132,10 @@ public class GameController {
     }
 
     private void checkGameConditions() {
-        // Check if wave is complete
-        if (waveController.isWaveComplete()) {
-            // Start next wave or win
+        // Check if wave is complete and ready for next
+        if (waveController.isWaveComplete() && waveController.canStartNextWave()) {
             int nextWave = waveController.getCurrentWave() + 1;
-            if (nextWave > 10) { // Example: 10 waves to win
+            if (nextWave > 10) {
                 gameState.win();
             } else {
                 waveController.startWave(nextWave);

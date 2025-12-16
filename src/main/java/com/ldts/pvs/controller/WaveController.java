@@ -16,10 +16,11 @@ public class WaveController {
     private int zombiesSpawnedThisWave;
     private int zombiesToSpawnThisWave;
 
-    private static final long WAVE_INTERVAL = 20000; // 20 seconds between waves
-    private static final long SPAWN_INTERVAL = 5000; // 5 seconds between zombie spawns
-    private static final int ZOMBIES_PER_WAVE_BASE = 3; // Base zombies per wave
-    private static final long INITIAL_DELAY = 6000; // 60 seconds (1 minute) delay before first wave
+    private static final long INITIAL_DELAY = 60000; // 60 seconds (1 minute) delay before first wave
+    private static final long WAVE_INTERVAL = 10000; // 10 seconds between waves
+
+    private long lastWaveEndTime = 0;
+    private boolean waveJustCompleted = false;
 
     private long gameStartTime;
     private boolean initialDelayComplete;
@@ -68,6 +69,8 @@ public class WaveController {
         this.zombiesSpawnedThisWave = 0;
         this.zombiesToSpawnThisWave = calculateZombiesForWave(waveNumber);
         this.lastSpawnTime = System.currentTimeMillis();
+        this.waveJustCompleted = false; // Reset flag for new wave
+        this.lastWaveEndTime = 0;
     }
 
     public boolean isWaveComplete() {
@@ -82,7 +85,23 @@ public class WaveController {
             }
         }
 
+        // Mark when wave completed
+        if (!waveJustCompleted) {
+            waveJustCompleted = true;
+            lastWaveEndTime = System.currentTimeMillis();
+        }
+
         return true;
+    }
+
+    // Check if enough time has passed to start next wave
+    public boolean canStartNextWave() {
+        if (!waveJustCompleted) {
+            return false;
+        }
+
+        long currentTime = System.currentTimeMillis();
+        return (currentTime - lastWaveEndTime) >= WAVE_INTERVAL;
     }
 
     private void spawnZombie() {
