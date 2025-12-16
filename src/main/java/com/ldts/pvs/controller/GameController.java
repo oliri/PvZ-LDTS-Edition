@@ -136,7 +136,7 @@ public class GameController {
         // Check if wave is complete and ready for next
         if (waveController.isWaveComplete() && waveController.canStartNextWave()) {
             int nextWave = waveController.getCurrentWave() + 1;
-            if (nextWave > 10) {
+            if (nextWave > 14) {
                 gameState.win();
             } else {
                 waveController.startWave(nextWave);
