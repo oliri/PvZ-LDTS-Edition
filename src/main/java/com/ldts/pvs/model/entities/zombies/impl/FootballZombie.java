@@ -1,32 +1,15 @@
 package com.ldts.pvs.model.entities.zombies.impl;
 
 import com.ldts.pvs.model.arena.Position;
-import com.ldts.pvs.model.entities.zombies.SpecialZombie;
+import com.ldts.pvs.model.entities.zombies.Zombie;
 
-public class FootballZombie extends SpecialZombie {
-    private static final int MAX_HEALTH = 100;
-    private static final int DAMAGE = 10;
-    private static final int SPEED = 2; // Very fast!
-    private int helmetArmor = 350;
+// Football zombie - fast and dangerous
+public class FootballZombie extends Zombie {
+    private static final int MAX_HEALTH = 500;
+    private static final int DAMAGE = 2;
+    private static final long MOVEMENT_DELAY = 2000; // Faster than normal zombies
 
     public FootballZombie(Position position) {
-        super(position, MAX_HEALTH, DAMAGE, SPEED);
-    }
-
-    @Override
-    public void takeDamage(int damage) {
-        if (helmetArmor > 0) {
-            int armorDamage = Math.min(helmetArmor, damage);
-            helmetArmor -= armorDamage;
-            damage -= armorDamage;
-        }
-
-        if (damage > 0) {
-            super.takeDamage(damage);
-        }
-    }
-
-    public int getHelmetArmor() {
-        return helmetArmor;
+        super(position, MAX_HEALTH, DAMAGE, MOVEMENT_DELAY);
     }
 }

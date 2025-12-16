@@ -8,20 +8,30 @@ public abstract class Zombie extends GameEntity implements Damageable {
     protected int health;
     protected int maxHealth;
     protected int damage;
-    protected int speed;
+    protected long movementDelay;
+    protected long lastMoveTime;
 
-    public Zombie(Position position, int maxHealth, int damage, int speed) {
+    // Blocking system - zombie stops moving when eating a plant
+    protected boolean blocked = false;
+
+    // Slow effect from FrozenPea projectiles
+    protected boolean slowed = false;
+    protected long slowEndTime = 0;
+    protected static final long SLOW_DURATION = 3000; // Slow lasts 3 seconds
+
+    public Zombie(Position position, int maxHealth, int damage, long movementDelay) {
         super(position);
         this.maxHealth = maxHealth;
         this.health = maxHealth;
         this.damage = damage;
-        this.speed = speed;
+        this.movementDelay = movementDelay;
+        this.lastMoveTime = System.currentTimeMillis();
     }
 
     @Override
-    public void takeDamage(int damage) {
-        this.health -= damage;
-        if (this.health <= 0) {
+    public void takeDamage(int amount) {
+        health -= amount;
+        if (health <= 0) {
             die();
         }
     }
@@ -43,21 +53,46 @@ public abstract class Zombie extends GameEntity implements Damageable {
 
     @Override
     public void die() {
-        this.alive = false;
-        this.health = 0;
+        setAlive(false);
     }
 
     public int getDamage() {
         return damage;
     }
 
-    public int getSpeed() {
-        return speed;
+    @Override
+    public void update(long currentTime) {
+        // Remove slow effect if expired
+        if (slowed && currentTime >= slowEndTime) {
+            slowed = false;
+        }
+
+        // Apply 2x movement delay when slowed
+        long effectiveDelay = slowed ? movementDelay * 2 : movementDelay;
+
+        // Only move if not blocked by a plant
+        if (!blocked && currentTime - lastMoveTime >= effectiveDelay) {
+            position = new Position(position.getX() - 1, position.getY());
+            lastMoveTime = currentTime;
+        }
     }
 
-    @Override
-    public void update(long deltaTime) {
-        // Default: zombies move left (toward plants)
-        // Subclasses can override for special behavior
+    // Apply slow effect from FrozenPea
+    public void applySlow() {
+        this.slowed = true;
+        this.slowEndTime = System.currentTimeMillis() + SLOW_DURATION;
+    }
+
+    public boolean isSlowed() {
+        return slowed;
+    }
+
+    // Block/unblock zombie when encountering plants
+    public void setBlocked(boolean blocked) {
+        this.blocked = blocked;
+    }
+
+    public boolean isBlocked() {
+        return blocked;
     }
 }

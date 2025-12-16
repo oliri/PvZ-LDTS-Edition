@@ -58,8 +58,8 @@ public class HUDView {
             graphics.putString(shovelX, HOTBAR_Y, " S ");
         }
 
-        // Instructions
+        // Instructions - moved to top right
         graphics.setForegroundColor(TextColor.ANSI.CYAN);
-        graphics.putString(HOTBAR_START_X, HOTBAR_Y + 1, "1-9: Select plant | S: Shovel | Click to place");
+        graphics.putString(150, HUD_Y, "Q: Quit | 1-9: Select | S: Shovel | Click: Place");
     }
 }

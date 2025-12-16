@@ -1,34 +1,39 @@
 package com.ldts.pvs.model.entities.plants;
 
+import com.ldts.pvs.model.arena.Arena;
 import com.ldts.pvs.model.arena.Position;
+import com.ldts.pvs.model.arena.Sun;
 
+// Base class for plants that generate sun
 public abstract class GeneratorPlant extends Plant {
     protected int generateAmount;
-    protected long generateRate; // milliseconds between generations
-    protected long lastGenerateTime;
+    protected long generateInterval;
+    protected long lastGenerateTime = 0;
+    protected Arena arena;
 
     public GeneratorPlant(Position position, int maxHealth, int cost, long cooldown, int generateAmount,
-            long generateRate) {
+            long generateInterval) {
         super(position, maxHealth, cost, cooldown);
         this.generateAmount = generateAmount;
-        this.generateRate = generateRate;
-        this.lastGenerateTime = 0;
+        this.generateInterval = generateInterval;
     }
 
-    public boolean canGenerate(long currentTime) {
-        return (currentTime - lastGenerateTime) >= generateRate;
+    public void setArena(Arena arena) {
+        this.arena = arena;
+        this.lastGenerateTime = System.currentTimeMillis(); // Prevent immediate generation
     }
 
-    public int generateSun(long currentTime) {
-        this.lastGenerateTime = currentTime;
-        return generateAmount;
-    }
+    @Override
+    public void update(long deltaTime) {
+        if (arena == null)
+            return;
 
-    public int getGenerateAmount() {
-        return generateAmount;
-    }
+        long currentTime = System.currentTimeMillis();
 
-    public long getGenerateRate() {
-        return generateRate;
+        // Generate sun at regular intervals
+        if (currentTime - lastGenerateTime >= generateInterval) {
+            arena.addSun(new Sun(position)); // Sun constructor only takes position
+            lastGenerateTime = currentTime;
+        }
     }
 }

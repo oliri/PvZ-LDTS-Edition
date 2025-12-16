@@ -14,7 +14,7 @@ public class LawnMowerRenderer extends EntityRenderer<LawnMower> {
 
     @Override
     protected BufferedImage loadSprite(LawnMower lawnMower) {
-        return spriteLoader.loadSprite("sprites/ui/lawnMower.png");
+        return spriteLoader.loadSprite("com/ldts/pvs/resources/sprites/lawnMower.png");
     }
 
     @Override

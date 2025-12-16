@@ -16,16 +16,43 @@ public class WaveController {
     private int zombiesSpawnedThisWave;
     private int zombiesToSpawnThisWave;
 
+    private static final long INITIAL_DELAY = 60000; // 60 seconds (1 minute) delay before first wave
+    private static final long WAVE_INTERVAL = 10000; // 10 seconds between waves
+
+    private long lastWaveEndTime = 0;
+    private boolean waveJustCompleted = false;
+
+    private long gameStartTime;
+    private boolean initialDelayComplete;
+
     public WaveController(Arena arena) {
         this.arena = arena;
-        this.currentWave = 0;
+        this.currentWave = 1;
         this.lastSpawnTime = 0;
         this.random = new Random();
         this.zombiesSpawnedThisWave = 0;
         this.zombiesToSpawnThisWave = 0;
+        this.gameStartTime = 0;
+        this.initialDelayComplete = false;
     }
 
     public void update(long currentTime) {
+        // Initialize game start time on first update
+        if (gameStartTime == 0) {
+            gameStartTime = currentTime;
+            lastSpawnTime = currentTime;
+        }
+
+        // Wait for initial delay before spawning any zombies
+        if (!initialDelayComplete) {
+            if (currentTime - gameStartTime >= INITIAL_DELAY) {
+                initialDelayComplete = true;
+                lastSpawnTime = currentTime; // Reset spawn timer
+            } else {
+                return; // Don't spawn zombies during initial delay
+            }
+        }
+
         // Check if it's time to spawn a zombie
         long timeSinceLastSpawn = currentTime - lastSpawnTime;
         long spawnInterval = getSpawnInterval();
@@ -42,6 +69,8 @@ public class WaveController {
         this.zombiesSpawnedThisWave = 0;
         this.zombiesToSpawnThisWave = calculateZombiesForWave(waveNumber);
         this.lastSpawnTime = System.currentTimeMillis();
+        this.waveJustCompleted = false; // Reset flag for new wave
+        this.lastWaveEndTime = 0;
     }
 
     public boolean isWaveComplete() {
@@ -56,7 +85,23 @@ public class WaveController {
             }
         }
 
+        // Mark when wave completed
+        if (!waveJustCompleted) {
+            waveJustCompleted = true;
+            lastWaveEndTime = System.currentTimeMillis();
+        }
+
         return true;
+    }
+
+    // Check if enough time has passed to start next wave
+    public boolean canStartNextWave() {
+        if (!waveJustCompleted) {
+            return false;
+        }
+
+        long currentTime = System.currentTimeMillis();
+        return (currentTime - lastWaveEndTime) >= WAVE_INTERVAL;
     }
 
     private void spawnZombie() {

@@ -11,6 +11,16 @@ repositories {
     mavenCentral()
 }
 
+// Include PNG files from src/main/java in the build
+sourceSets {
+    main {
+        resources {
+            srcDirs = ['src/main/java']
+            include '**/*.png'
+        }
+    }
+}
+
 dependencies {
     implementation 'com.googlecode.lanterna:lanterna:3.1.1'
     

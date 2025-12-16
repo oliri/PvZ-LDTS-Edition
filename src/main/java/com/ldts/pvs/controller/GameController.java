@@ -63,42 +63,65 @@ public class GameController {
         }
     }
 
+    public void processInput(com.ldts.pvs.view.LanternaGui gui) {
+        // Handle keyboard - single key per frame
+        try {
+            com.googlecode.lanterna.input.KeyStroke key = gui.getNextAction();
+            if (key != null && key.getKeyType() == com.googlecode.lanterna.input.KeyType.Character) {
+                inputController.handleKeyPress(key.getCharacter());
+            }
+        } catch (Exception e) {
+            // Ignore
+        }
+
+        // Handle mouse
+        java.awt.event.MouseEvent mouseEvent = gui.pollMouseEvent();
+        if (mouseEvent != null) {
+            // Font size 10 monospaced ≈ 6 pixels wide, 12 pixels tall
+            int charX = mouseEvent.getX() / 6;
+            int charY = mouseEvent.getY() / 12;
+
+            inputController.handleMouseClick(charX, charY);
+        }
+    }
+
     private void updatePlaying(long deltaTime) {
         // Update wave controller
         waveController.update(System.currentTimeMillis());
 
-        // Update all entities
-        updateEntities(deltaTime);
+        // Update all lanes
+        for (Lane lane : arena.getLanes()) {
+            // Update plants
+            lane.getPlants().forEach(plant -> plant.update(deltaTime));
+
+            // Update zombies with current time (not delta!)
+            long currentTime = System.currentTimeMillis();
+            lane.getZombies().forEach(zombie -> zombie.update(currentTime));
+
+            // Update projectiles
+            lane.getProjectiles().forEach(projectile -> projectile.update(deltaTime));
+
+            // Update lawnmower
+            if (lane.getLawnMower() != null) {
+                lane.getLawnMower().update(deltaTime);
+            }
+        }
+
+        // Update suns
+        arena.getSuns().forEach(sun -> sun.update(deltaTime));
 
         // Check collisions
         checkCollisions();
 
         // Check win/lose conditions
         checkGameConditions();
-    }
 
-    private void updateEntities(long deltaTime) {
+        // Remove dead entities
         for (Lane lane : arena.getLanes()) {
-            // Update plants
-            lane.getPlants().forEach(plant -> plant.update(deltaTime));
-
-            // Update zombies
-            lane.getZombies().forEach(zombie -> zombie.update(deltaTime));
-
-            // Update projectiles
-            lane.getProjectiles().forEach(projectile -> projectile.update(deltaTime));
-
-            // Update lawnmower
-            lane.getLawnMower().update(deltaTime);
-
-            // Remove dead entities
             lane.getPlants().removeIf(plant -> !plant.isAlive());
             lane.getZombies().removeIf(zombie -> !zombie.isAlive());
             lane.getProjectiles().removeIf(projectile -> !projectile.isAlive());
         }
-
-        // Update suns
-        arena.getSuns().forEach(sun -> sun.update(deltaTime));
         arena.getSuns().removeIf(sun -> !sun.isAlive());
     }
 
@@ -109,11 +132,10 @@ public class GameController {
     }
 
     private void checkGameConditions() {
-        // Check if wave is complete
-        if (waveController.isWaveComplete()) {
-            // Start next wave or win
+        // Check if wave is complete and ready for next
+        if (waveController.isWaveComplete() && waveController.canStartNextWave()) {
             int nextWave = waveController.getCurrentWave() + 1;
-            if (nextWave > 10) { // Example: 10 waves to win
+            if (nextWave > 10) {
                 gameState.win();
             } else {
                 waveController.startWave(nextWave);

@@ -103,24 +103,69 @@ public class InputController {
         arena.removeSun(sun);
     }
 
-    // Helper methods - These will be implemented based on UI
+    // ArenaView layout constants (must match ArenaView!)
+    private static final int TILE_WIDTH = 16;
+    private static final int TILE_HEIGHT = 16;
+    private static final int GRID_START_X = 10;
+    private static final int GRID_START_Y = 5;
+    private static final int HOTBAR_START_X = 10;
+    private static final int HOTBAR_Y = 2;
+
     private boolean isClickingHotbar(int screenX, int screenY) {
-        // TODO: Implement based on UI layout
-        return false;
+        if (screenY != HOTBAR_Y)
+            return false;
+
+        int hotbarWidth = gameState.getHotbar().size() * 4;
+        return screenX >= HOTBAR_START_X + 8 && screenX < HOTBAR_START_X + 8 + hotbarWidth;
     }
 
     private int getHotbarIndex(int screenX, int screenY) {
-        // TODO: Implement based on UI layout
+        if (!isClickingHotbar(screenX, screenY))
+            return -1;
+
+        int relativeX = screenX - (HOTBAR_START_X + 8);
+        int index = relativeX / 4;
+
+        if (index >= 0 && index < gameState.getHotbar().size()) {
+            return index;
+        }
+
+        // Check shovel position
+        int shovelX = HOTBAR_START_X + 8 + (gameState.getHotbar().size() * 4);
+        if (screenX >= shovelX && screenX < shovelX + 3) {
+            return -1; // Shovel
+        }
+
         return -1;
     }
 
     private Sun getSunAtPosition(int screenX, int screenY) {
-        // TODO: Check if clicking on a sun
+        for (Sun sun : arena.getSuns()) {
+            int sunX = GRID_START_X + (sun.getPosition().getX() * TILE_WIDTH);
+            int sunY = GRID_START_Y + (sun.getPosition().getY() * TILE_HEIGHT);
+
+            // Check if click within sun bounds (assume 16x16 sun sprite)
+            if (screenX >= sunX && screenX < sunX + 16 &&
+                    screenY >= sunY && screenY < sunY + 16) {
+                return sun;
+            }
+        }
         return null;
     }
 
     private Position getTilePosition(int screenX, int screenY) {
-        // TODO: Convert screen coords to tile position
+        // Calculate relative position from grid start
+        int relativeX = screenX - GRID_START_X;
+        int relativeY = screenY - GRID_START_Y;
+
+        int tileX = relativeX / TILE_WIDTH;
+        int tileY = relativeY / TILE_HEIGHT;
+
+        // Validate tile position (12 columns now)
+        if (tileX >= 0 && tileX < 12 && tileY >= 0 && tileY < arena.getNumLanes()) {
+            return new Position(tileX, tileY);
+        }
+
         return null;
     }
 }

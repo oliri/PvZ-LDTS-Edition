@@ -6,7 +6,8 @@ import com.ldts.pvs.model.entities.plants.Plant;
 import com.ldts.pvs.model.entities.projectiles.Projectile;
 import com.ldts.pvs.model.entities.zombies.Zombie;
 
-import java.util.Iterator;
+import java.util.List;
+import java.util.ArrayList;
 
 public class CollisionController {
 
@@ -18,35 +19,57 @@ public class CollisionController {
     }
 
     private void checkProjectileZombieCollisions(Lane lane) {
-        Iterator<Projectile> projectileIterator = lane.getProjectiles().iterator();
+        List<Projectile> projectilesToRemove = new ArrayList<>();
 
-        while (projectileIterator.hasNext()) {
-            Projectile projectile = projectileIterator.next();
-
+        for (Projectile projectile : lane.getProjectiles()) {
             for (Zombie zombie : lane.getZombies()) {
-                // Check if projectile hit zombie (same position or very close)
-                if (Math.abs(projectile.getPosition().getX() - zombie.getPosition().getX()) <= 1 &&
-                        projectile.getPosition().getY() == zombie.getPosition().getY()) {
+                if (projectile.getPosition().equals(zombie.getPosition())) {
+                    String projectileType = projectile.getClass().getSimpleName();
 
-                    zombie.takeDamage(projectile.getDamage());
-                    projectile.setAlive(false);
-                    lane.removeProjectile(projectile);
-                    break; // Projectile can only hit one zombie
+                    // Apply different effects based on projectile type
+                    if (projectileType.equals("FrozenPea")) {
+                        zombie.takeDamage(projectile.getDamage());
+                        zombie.applySlow(); // Slow effect for 3 seconds
+                    } else if (projectileType.equals("FirePea")) {
+                        zombie.takeDamage(projectile.getDamage() * 2); // Double damage
+                    } else {
+                        zombie.takeDamage(projectile.getDamage());
+                    }
+
+                    projectilesToRemove.add(projectile);
+                    break;
                 }
             }
+        }
+
+        for (Projectile projectile : projectilesToRemove) {
+            lane.removeProjectile(projectile);
         }
     }
 
     private void checkZombiePlantCollisions(Lane lane) {
         for (Zombie zombie : lane.getZombies()) {
+            Plant blockingPlant = null;
+
             for (Plant plant : lane.getPlants()) {
-                // Check if zombie reached plant position
+                // PotatoMine handles its own collision
+                if (plant instanceof com.ldts.pvs.model.entities.plants.impl.PotatoMine) {
+                    continue;
+                }
+
+                // Check if plant is adjacent to zombie
                 if (Math.abs(zombie.getPosition().getX() - plant.getPosition().getX()) <= 1 &&
                         zombie.getPosition().getY() == plant.getPosition().getY()) {
-
-                    // Zombie attacks plant
-                    plant.takeDamage(zombie.getDamage());
+                    blockingPlant = plant;
+                    break;
                 }
+            }
+
+            if (blockingPlant != null) {
+                zombie.setBlocked(true); // Stop zombie
+                blockingPlant.takeDamage(zombie.getDamage());
+            } else {
+                zombie.setBlocked(false); // Resume movement
             }
         }
     }
@@ -54,16 +77,15 @@ public class CollisionController {
     private void checkZombieLawnMowerCollision(Lane lane) {
         LawnMower lawnMower = lane.getLawnMower();
 
-        // Only check if lawnmower hasn't been used yet
         if (lawnMower.isUsed() || !lawnMower.isAlive()) {
             return;
         }
 
-        // Check if any zombie reached the lawnmower position
+        // Activate lawnmower if zombie reaches leftmost column
         for (Zombie zombie : lane.getZombies()) {
             if (zombie.getPosition().getX() <= 0 && zombie.isAlive()) {
                 lawnMower.activate();
-                break; // Only need to activate once
+                break;
             }
         }
     }
@@ -71,17 +93,14 @@ public class CollisionController {
     private void checkLawnMowerZombieCollisions(Lane lane) {
         LawnMower lawnMower = lane.getLawnMower();
 
-        // Only check collisions if lawnmower is active
-        if (!lawnMower.isActive()) {
+        if (lawnMower == null || !lawnMower.isActive()) {
             return;
         }
 
-        // Active lawnmower kills all zombies it passes through
+        // Lawnmower kills zombies at same position
         for (Zombie zombie : lane.getZombies()) {
-            if (Math.abs(lawnMower.getPosition().getX() - zombie.getPosition().getX()) <= 2 &&
-                    lawnMower.getPosition().getY() == zombie.getPosition().getY()) {
-
-                zombie.die(); // Lawnmower instantly kills zombies
+            if (lawnMower.getPosition().equals(zombie.getPosition())) {
+                zombie.die();
             }
         }
     }
