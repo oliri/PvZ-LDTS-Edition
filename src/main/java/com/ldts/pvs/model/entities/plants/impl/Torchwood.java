@@ -8,6 +8,9 @@ import com.ldts.pvs.model.entities.projectiles.impl.Pea;
 import com.ldts.pvs.model.entities.projectiles.impl.FirePea;
 import com.ldts.pvs.model.entities.projectiles.impl.FrozenPea;
 
+import java.util.ArrayList;
+import java.util.List;
+
 // Torchwood - transforms projectiles that pass through it
 public class Torchwood extends EnhancerPlant {
     private static final int MAX_HEALTH = 200;
@@ -29,6 +32,10 @@ public class Torchwood extends EnhancerPlant {
         if (lane == null)
             return;
 
+        // Use temporary lists to avoid ConcurrentModificationException
+        List<Projectile> toRemove = new ArrayList<>();
+        List<Projectile> toAdd = new ArrayList<>();
+
         // Transform projectiles passing through
         for (Projectile projectile : lane.getProjectiles()) {
             if (projectile.getPosition().getX() == position.getX() &&
@@ -36,15 +43,23 @@ public class Torchwood extends EnhancerPlant {
 
                 // FrozenPea -> normal Pea (melt ice)
                 if (projectile instanceof FrozenPea) {
-                    lane.removeProjectile(projectile);
-                    lane.addProjectile(new Pea(projectile.getPosition()));
+                    toRemove.add(projectile);
+                    toAdd.add(new Pea(projectile.getPosition()));
                 }
                 // Normal Pea -> FirePea (ignite)
                 else if (projectile instanceof Pea && !(projectile instanceof FirePea)) {
-                    lane.removeProjectile(projectile);
-                    lane.addProjectile(new FirePea(projectile.getPosition()));
+                    toRemove.add(projectile);
+                    toAdd.add(new FirePea(projectile.getPosition()));
                 }
             }
+        }
+
+        // Apply transformations after iteration
+        for (Projectile p : toRemove) {
+            lane.removeProjectile(p);
+        }
+        for (Projectile p : toAdd) {
+            lane.addProjectile(p);
         }
     }
 }
