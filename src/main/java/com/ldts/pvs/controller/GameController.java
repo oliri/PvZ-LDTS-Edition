@@ -64,19 +64,20 @@ public class GameController {
     }
 
     public void processInput(com.ldts.pvs.view.LanternaGui gui) {
-        // Handle keyboard - single key per frame
         try {
+            // Handle keyboard from Lanterna
             com.googlecode.lanterna.input.KeyStroke key = gui.getNextAction();
             if (key != null && key.getKeyType() == com.googlecode.lanterna.input.KeyType.Character) {
                 inputController.handleKeyPress(key.getCharacter());
             }
-        } catch (Exception e) {
+        } catch (java.io.IOException e) {
             // Ignore
         }
 
-        // Handle mouse
+        // Handle mouse from AWT (Lanterna doesn't support mouse natively)
         java.awt.event.MouseEvent mouseEvent = gui.pollMouseEvent();
-        if (mouseEvent != null) {
+        if (mouseEvent != null && mouseEvent.getID() == java.awt.event.MouseEvent.MOUSE_PRESSED) {
+            // Convert screen pixels to character coordinates
             // Font size 10 monospaced ≈ 6 pixels wide, 12 pixels tall
             int charX = mouseEvent.getX() / 6;
             int charY = mouseEvent.getY() / 12;

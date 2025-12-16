@@ -16,6 +16,7 @@ public class HUDView {
         drawSunCount(graphics, gameState.getSunCount());
         drawWaveInfo(graphics, gameState.getCurrentWave());
         drawHotbar(graphics, gameState);
+        drawPlantLegend(graphics, gameState);
     }
 
     private void drawSunCount(TextGraphics graphics, int sunCount) {
@@ -26,6 +27,36 @@ public class HUDView {
     private void drawWaveInfo(TextGraphics graphics, int currentWave) {
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
         graphics.putString(20, HUD_Y, "Wave: " + currentWave);
+    }
+
+    private void drawPlantLegend(TextGraphics graphics, GameState gameState) {
+        List<Class<? extends Plant>> hotbar = gameState.getHotbar();
+
+        graphics.setForegroundColor(TextColor.ANSI.CYAN);
+        graphics.putString(210, 5, "=== PLANTS ===");
+
+        for (int i = 0; i < hotbar.size(); i++) {
+            String plantName = hotbar.get(i).getSimpleName();
+            int y = 7 + i;
+
+            // Highlight selected plant
+            if (i == gameState.getSelectedHotbarIndex()) {
+                graphics.setForegroundColor(TextColor.ANSI.GREEN_BRIGHT);
+                graphics.putString(210, y, "[" + (i + 1) + "] " + plantName);
+            } else {
+                graphics.setForegroundColor(TextColor.ANSI.WHITE);
+                graphics.putString(210, y, " " + (i + 1) + "  " + plantName);
+            }
+        }
+
+        // Shovel
+        if (gameState.getSelectedHotbarIndex() == -1) {
+            graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
+            graphics.putString(210, 7 + hotbar.size(), "[S] Shovel");
+        } else {
+            graphics.setForegroundColor(TextColor.ANSI.WHITE);
+            graphics.putString(210, 7 + hotbar.size(), " S  Shovel");
+        }
     }
 
     private void drawHotbar(TextGraphics graphics, GameState gameState) {
