@@ -147,7 +147,7 @@ public class GameController {
         // Check if any zombie reached the end without lawnmower
         for (Lane lane : arena.getLanes()) {
             for (var zombie : lane.getZombies()) {
-                if (zombie.getPosition().getX() < -5 && zombie.isAlive()) {
+                if (zombie.getPosition().getX() < -2 && zombie.isAlive()) {
                     // Zombie got past lawnmower
                     gameState.lose();
                     return;
