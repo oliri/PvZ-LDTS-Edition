@@ -42,7 +42,7 @@ public class ArenaView {
 
             // Draw thicker horizontal lane separator (every 2 lines)
             for (int offset = 0; offset < 2; offset++) {
-                for (int x = GRID_START_X; x < GRID_START_X + (9 * TILE_WIDTH); x++) {
+                for (int x = GRID_START_X; x < GRID_START_X + (12 * TILE_WIDTH); x++) {
                     graphics.putString(x, y + offset, "-");
                 }
             }
@@ -56,13 +56,13 @@ public class ArenaView {
         // Draw bottom border (thicker)
         int bottomY = GRID_START_Y + (arena.getNumLanes() * TILE_HEIGHT);
         for (int offset = 0; offset < 2; offset++) {
-            for (int x = GRID_START_X; x < GRID_START_X + (9 * TILE_WIDTH); x++) {
+            for (int x = GRID_START_X; x < GRID_START_X + (12 * TILE_WIDTH); x++) {
                 graphics.putString(x, bottomY + offset, "-");
             }
         }
 
         // Vertical lines (columns)
-        for (int col = 0; col <= 9; col++) {
+        for (int col = 0; col <= 12; col++) {
             int x = GRID_START_X + (col * TILE_WIDTH);
 
             for (int y = GRID_START_Y; y < bottomY; y++) {
@@ -76,8 +76,10 @@ public class ArenaView {
             Lane lane = arena.getLane(i);
             int laneY = GRID_START_Y + (i * TILE_HEIGHT);
 
-            // Draw lawnmower
-            lawnMowerRenderer.render(graphics, lane.getLawnMower(), GRID_START_X, laneY);
+            // Render lawnmower (only if it exists and is alive)
+            if (lane.getLawnMower() != null && lane.getLawnMower().isAlive()) {
+                lawnMowerRenderer.render(graphics, lane.getLawnMower(), GRID_START_X, laneY);
+            }
 
             // Draw plants
             lane.getPlants().forEach(plant -> {

@@ -5,6 +5,8 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
 import javax.imageio.ImageIO;
 import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -25,32 +27,63 @@ public class SpriteImageLoader {
         }
 
         try {
-            InputStream is = getClass().getClassLoader().getResourceAsStream(path);
-            if (is == null) {
+            InputStream stream = getClass().getClassLoader().getResourceAsStream(path);
+            if (stream == null) {
                 System.err.println("Sprite not found: " + path);
-                return createPlaceholder(16, 16);
+                return null;
             }
 
-            BufferedImage original = ImageIO.read(is);
+            BufferedImage originalImage = ImageIO.read(stream);
 
-            // Downscale 2x (32x32 → 16x16) to fit in tiles
-            int newWidth = original.getWidth() / 2;
-            int newHeight = original.getHeight() / 2;
+            // Flip zombie sprites horizontally so they face left
+            boolean isZombie = path.contains("zombies/");
+            if (isZombie) {
+                originalImage = flipHorizontally(originalImage);
+            }
 
-            BufferedImage scaled = new BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_ARGB);
-            java.awt.Graphics2D g2d = scaled.createGraphics();
-            g2d.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
-                    java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            g2d.drawImage(original, 0, 0, newWidth, newHeight, null);
-            g2d.dispose();
+            // Determine target size based on sprite type
+            int targetSize;
+            boolean isPlantOrZombie = path.contains("plants/") || path.contains("zombies/");
+            boolean isProjectileOrSun = path.contains("projectiles/") || path.contains("sprites/sun.png")
+                    || path.contains("lawnMower");
 
-            spriteCache.put(path, scaled);
-            return scaled;
+            if (isPlantOrZombie) {
+                targetSize = 16; // Plants and zombies: 16x16
+            } else if (isProjectileOrSun) {
+                targetSize = 8; // Projectiles, suns, lawnmowers: 8x8
+            } else {
+                targetSize = 16; // Default to 16x16
+            }
 
+            // Scale if needed
+            BufferedImage scaledImage;
+            if (originalImage.getWidth() == targetSize && originalImage.getHeight() == targetSize) {
+                scaledImage = originalImage; // No scaling needed
+            } else {
+                scaledImage = new BufferedImage(targetSize, targetSize, BufferedImage.TYPE_INT_ARGB);
+                Graphics2D g2d = scaledImage.createGraphics();
+                g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g2d.drawImage(originalImage, 0, 0, targetSize, targetSize, null);
+                g2d.dispose();
+            }
+
+            spriteCache.put(path, scaledImage);
+            return scaledImage;
         } catch (IOException e) {
             System.err.println("Error loading sprite: " + path);
-            return createPlaceholder(16, 16);
+            e.printStackTrace();
+            return null;
         }
+    }
+
+    private BufferedImage flipHorizontally(BufferedImage image) {
+        int width = image.getWidth();
+        int height = image.getHeight();
+        BufferedImage flipped = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = flipped.createGraphics();
+        g.drawImage(image, width, 0, -width, height, null);
+        g.dispose();
+        return flipped;
     }
 
     public void drawSprite(TextGraphics graphics, BufferedImage sprite, int screenX, int screenY) {
