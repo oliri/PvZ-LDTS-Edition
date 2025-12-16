@@ -51,7 +51,7 @@ public class PlantRenderer extends EntityRenderer<Plant> {
         else
             spriteName = "peashooter";
 
-        return "sprites/plants/" + spriteName + ".png";
+        return "com/ldts/pvs/resources/sprites/plants/" + spriteName + ".png";
     }
 
     private String getPlantSymbol(Plant plant) {

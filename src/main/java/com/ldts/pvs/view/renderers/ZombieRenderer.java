@@ -15,8 +15,8 @@ public class ZombieRenderer extends EntityRenderer<Zombie> {
 
     @Override
     protected BufferedImage loadSprite(Zombie zombie) {
-        String spritePath = getSpritePath(zombie);
-        return spriteLoader.loadSprite(spritePath);
+        // Use zombie.png for all zombie types
+        return spriteLoader.loadSprite("com/ldts/pvs/resources/sprites/zombies/zombie.png");
     }
 
     @Override
@@ -27,25 +27,8 @@ public class ZombieRenderer extends EntityRenderer<Zombie> {
     }
 
     private String getSpritePath(Zombie zombie) {
-        String spriteName;
-        if (zombie instanceof BasicZombie)
-            spriteName = "basic";
-        else if (zombie instanceof ConeheadZombie)
-            spriteName = "conehead";
-        else if (zombie instanceof BucketZombie)
-            spriteName = "bucket";
-        else if (zombie instanceof Gargantuar)
-            spriteName = "gargantuar";
-        else if (zombie instanceof NewspaperZombie)
-            spriteName = "newspaper";
-        else if (zombie instanceof FootballZombie)
-            spriteName = "football";
-        else if (zombie instanceof DancingZombie)
-            spriteName = "dancing";
-        else
-            spriteName = "basic";
-
-        return "sprites/zombies/" + spriteName + ".png";
+        // All zombies use the same placeholder sprite
+        return "com/ldts/pvs/resources/sprites/zombies/zombie.png";
     }
 
     private String getZombieColor(Zombie zombie) {

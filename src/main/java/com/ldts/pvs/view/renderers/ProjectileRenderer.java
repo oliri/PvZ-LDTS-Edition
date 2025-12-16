@@ -14,6 +14,26 @@ public class ProjectileRenderer extends EntityRenderer<Projectile> {
     }
 
     @Override
+    public void render(TextGraphics graphics, Projectile entity, int screenX, int screenY) {
+        BufferedImage sprite = null;
+        if (useSprites) {
+            sprite = loadSprite(entity);
+        }
+
+        if (sprite != null) {
+            // CENTER projectiles vertically (unlike plants/zombies which are
+            // bottom-aligned)
+            int spriteHeight = sprite.getHeight();
+            int adjustedY = screenY + (16 - spriteHeight) / 2; // Center in 16-char tile
+
+            spriteLoader.drawSprite(graphics, sprite, screenX, adjustedY);
+        } else {
+            // Center placeholder vertically too
+            renderPlaceholder(graphics, entity, screenX, screenY + (16 - 8) / 2);
+        }
+    }
+
+    @Override
     protected BufferedImage loadSprite(Projectile projectile) {
         String spritePath = getSpritePath(projectile);
         return spriteLoader.loadSprite(spritePath);
@@ -22,7 +42,7 @@ public class ProjectileRenderer extends EntityRenderer<Projectile> {
     @Override
     protected void renderPlaceholder(TextGraphics graphics, Projectile projectile, int x, int y) {
         String symbol = getProjectileSymbol(projectile);
-        String color = getProjectileColor(projectile);
+        String color = "YELLOW";
         drawPlaceholder(graphics, x, y, symbol, color);
     }
 
@@ -37,7 +57,7 @@ public class ProjectileRenderer extends EntityRenderer<Projectile> {
         else
             spriteName = "pea";
 
-        return "sprites/projectiles/" + spriteName + ".png";
+        return "com/ldts/pvs/resources/sprites/projectiles/" + spriteName + ".png";
     }
 
     private String getProjectileSymbol(Projectile projectile) {

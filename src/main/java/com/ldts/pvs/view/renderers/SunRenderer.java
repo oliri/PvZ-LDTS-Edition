@@ -14,7 +14,7 @@ public class SunRenderer extends EntityRenderer<Sun> {
 
     @Override
     protected BufferedImage loadSprite(Sun sun) {
-        return spriteLoader.loadSprite("sprites/ui/sun.png");
+        return spriteLoader.loadSprite("com/ldts/pvs/resources/sprites/sun.png");
     }
 
     @Override
