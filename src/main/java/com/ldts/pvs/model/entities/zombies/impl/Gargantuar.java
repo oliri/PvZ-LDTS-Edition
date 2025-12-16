@@ -1,15 +1,15 @@
 package com.ldts.pvs.model.entities.zombies.impl;
 
 import com.ldts.pvs.model.arena.Position;
-import com.ldts.pvs.model.entities.zombies.TankZombie;
+import com.ldts.pvs.model.entities.zombies.Zombie;
 
-public class Gargantuar extends TankZombie {
-    private static final int MAX_HEALTH = 1800; // Boss HP
-    private static final int DAMAGE = 50; // High damage
-    private static final int SPEED = 1; // Slow (changed from 0.5 to avoid double-to-int conversion)
-    private static final int ARMOR = 0;
+// Gargantuar - boss zombie with massive health and high damage
+public class Gargantuar extends Zombie {
+    private static final int MAX_HEALTH = 3000;
+    private static final int DAMAGE = 10; // Can one-shot most plants
+    private static final long MOVEMENT_DELAY = 4000; // Slower due to size
 
     public Gargantuar(Position position) {
-        super(position, MAX_HEALTH, DAMAGE, SPEED, ARMOR);
+        super(position, MAX_HEALTH, DAMAGE, MOVEMENT_DELAY);
     }
 }
