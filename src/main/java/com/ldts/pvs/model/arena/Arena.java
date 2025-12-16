@@ -39,7 +39,34 @@ public class Arena {
         if (!canPlacePlant(position)) {
             throw new IllegalArgumentException("Cannot place plant at position: " + position);
         }
-        Lane lane = lanes.get(position.getY());
+        Lane lane = getLane(position.getY());
+        plant.setPosition(position);
+
+        // Set lane reference for ranged plants so they can shoot
+        if (plant instanceof com.ldts.pvs.model.entities.plants.RangedPlant) {
+            ((com.ldts.pvs.model.entities.plants.RangedPlant) plant).setLane(lane);
+        }
+
+        // Set lane reference for short-ranged plants (Chomper) so they can attack
+        if (plant instanceof com.ldts.pvs.model.entities.plants.impl.Chomper) {
+            ((com.ldts.pvs.model.entities.plants.impl.Chomper) plant).setLane(lane);
+        }
+
+        // Set lane reference for PotatoMine to trigger arm timer
+        if (plant instanceof com.ldts.pvs.model.entities.plants.impl.PotatoMine) {
+            ((com.ldts.pvs.model.entities.plants.impl.PotatoMine) plant).setLane(lane);
+        }
+
+        // Set lane reference for Torchwood to intercept projectiles
+        if (plant instanceof com.ldts.pvs.model.entities.plants.impl.Torchwood) {
+            ((com.ldts.pvs.model.entities.plants.impl.Torchwood) plant).setLane(lane);
+        }
+
+        // Set arena reference for generator plants so they can spawn suns
+        if (plant instanceof com.ldts.pvs.model.entities.plants.GeneratorPlant) {
+            ((com.ldts.pvs.model.entities.plants.GeneratorPlant) plant).setArena(this);
+        }
+
         lane.addPlant(plant);
     }
 
