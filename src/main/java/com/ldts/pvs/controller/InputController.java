@@ -161,8 +161,8 @@ public class InputController {
         int tileX = relativeX / TILE_WIDTH;
         int tileY = relativeY / TILE_HEIGHT;
 
-        // Validate tile position
-        if (tileX >= 0 && tileX < 9 && tileY >= 0 && tileY < arena.getNumLanes()) {
+        // Validate tile position (12 columns now)
+        if (tileX >= 0 && tileX < 12 && tileY >= 0 && tileY < arena.getNumLanes()) {
             return new Position(tileX, tileY);
         }
 

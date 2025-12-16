@@ -16,16 +16,42 @@ public class WaveController {
     private int zombiesSpawnedThisWave;
     private int zombiesToSpawnThisWave;
 
+    private static final long WAVE_INTERVAL = 20000; // 20 seconds between waves
+    private static final long SPAWN_INTERVAL = 5000; // 5 seconds between zombie spawns
+    private static final int ZOMBIES_PER_WAVE_BASE = 3; // Base zombies per wave
+    private static final long INITIAL_DELAY = 6000; // 60 seconds (1 minute) delay before first wave
+
+    private long gameStartTime;
+    private boolean initialDelayComplete;
+
     public WaveController(Arena arena) {
         this.arena = arena;
-        this.currentWave = 0;
+        this.currentWave = 1;
         this.lastSpawnTime = 0;
         this.random = new Random();
         this.zombiesSpawnedThisWave = 0;
         this.zombiesToSpawnThisWave = 0;
+        this.gameStartTime = 0;
+        this.initialDelayComplete = false;
     }
 
     public void update(long currentTime) {
+        // Initialize game start time on first update
+        if (gameStartTime == 0) {
+            gameStartTime = currentTime;
+            lastSpawnTime = currentTime;
+        }
+
+        // Wait for initial delay before spawning any zombies
+        if (!initialDelayComplete) {
+            if (currentTime - gameStartTime >= INITIAL_DELAY) {
+                initialDelayComplete = true;
+                lastSpawnTime = currentTime; // Reset spawn timer
+            } else {
+                return; // Don't spawn zombies during initial delay
+            }
+        }
+
         // Check if it's time to spawn a zombie
         long timeSinceLastSpawn = currentTime - lastSpawnTime;
         long spawnInterval = getSpawnInterval();

@@ -64,13 +64,11 @@ public class GameController {
     }
 
     public void processInput(com.ldts.pvs.view.LanternaGui gui) {
-        // Handle keyboard - process ALL pending keys
+        // Handle keyboard - single key per frame
         try {
-            com.googlecode.lanterna.input.KeyStroke key;
-            while ((key = gui.getNextAction()) != null) {
-                if (key.getKeyType() == com.googlecode.lanterna.input.KeyType.Character) {
-                    inputController.handleKeyPress(key.getCharacter());
-                }
+            com.googlecode.lanterna.input.KeyStroke key = gui.getNextAction();
+            if (key != null && key.getKeyType() == com.googlecode.lanterna.input.KeyType.Character) {
+                inputController.handleKeyPress(key.getCharacter());
             }
         } catch (Exception e) {
             // Ignore
@@ -83,9 +81,6 @@ public class GameController {
             int charX = mouseEvent.getX() / 6;
             int charY = mouseEvent.getY() / 12;
 
-            System.out.println("Mouse click: pixel(" + mouseEvent.getX() + "," + mouseEvent.getY() +
-                    ") → char(" + charX + "," + charY + ")");
-
             inputController.handleMouseClick(charX, charY);
         }
     }
@@ -94,38 +89,39 @@ public class GameController {
         // Update wave controller
         waveController.update(System.currentTimeMillis());
 
-        // Update all entities
-        updateEntities(deltaTime);
+        // Update all lanes
+        for (Lane lane : arena.getLanes()) {
+            // Update plants
+            lane.getPlants().forEach(plant -> plant.update(deltaTime));
+
+            // Update zombies with current time (not delta!)
+            long currentTime = System.currentTimeMillis();
+            lane.getZombies().forEach(zombie -> zombie.update(currentTime));
+
+            // Update projectiles
+            lane.getProjectiles().forEach(projectile -> projectile.update(deltaTime));
+
+            // Update lawnmower
+            if (lane.getLawnMower() != null) {
+                lane.getLawnMower().update(deltaTime);
+            }
+        }
+
+        // Update suns
+        arena.getSuns().forEach(sun -> sun.update(deltaTime));
 
         // Check collisions
         checkCollisions();
 
         // Check win/lose conditions
         checkGameConditions();
-    }
 
-    private void updateEntities(long deltaTime) {
+        // Remove dead entities
         for (Lane lane : arena.getLanes()) {
-            // Update plants
-            lane.getPlants().forEach(plant -> plant.update(deltaTime));
-
-            // Update zombies
-            lane.getZombies().forEach(zombie -> zombie.update(deltaTime));
-
-            // Update projectiles
-            lane.getProjectiles().forEach(projectile -> projectile.update(deltaTime));
-
-            // Update lawnmower
-            lane.getLawnMower().update(deltaTime);
-
-            // Remove dead entities
             lane.getPlants().removeIf(plant -> !plant.isAlive());
             lane.getZombies().removeIf(zombie -> !zombie.isAlive());
             lane.getProjectiles().removeIf(projectile -> !projectile.isAlive());
         }
-
-        // Update suns
-        arena.getSuns().forEach(sun -> sun.update(deltaTime));
         arena.getSuns().removeIf(sun -> !sun.isAlive());
     }
 

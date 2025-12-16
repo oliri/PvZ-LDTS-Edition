@@ -15,8 +15,8 @@ import java.util.Arrays;
 
 public class Application {
     public static void main(String[] args) throws IOException {
-        // Create arena and game state
-        Arena arena = new Arena(9, 5, 5);
+        // Create arena with 12 columns and 5 lanes
+        Arena arena = new Arena(12, 5, 5);
         GameState gameState = new GameState();
 
         // Setup initial hotbar (9 plants for demo)
@@ -31,8 +31,7 @@ public class Application {
                 TallNut.class,
                 PotatoMine.class));
 
-        // Give lots of sun for testing
-        gameState.addSun(9999);
+        gameState.addSun(75);
         // Create GUI and views (large terminal to fit all 5 lanes)
         LanternaGui gui = new LanternaGui(320, 250);
         ArenaView arenaView = new ArenaView(gui.getSpriteLoader());
