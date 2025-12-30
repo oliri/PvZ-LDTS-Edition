@@ -11,13 +11,8 @@ A tower defense game implementation in Java with terminal-based graphics using L
 Defend your lawn against waves of zombies by strategically placing plants. Manage sun resources, choose the right plants, and survive 10 increasingly difficult waves.
 
 <div align="center">
-  <img src="imgs/gridIdea.jpg" alt="Game Grid" width="600"/>
-  <p><em>Game grid showing the 9×5 arena with lawnmowers as last line of defense</em></p>
-</div>
-
-<div align="center">
-  <img src="imgs/hotbarIdea.jpg" alt="Plant Selection" width="500"/>
-  <p><em>Plant hotbar showing available plants and costs</em></p>
+  <img src="imgs/GamePreview.gif" alt="Game Grid" width="600"/>
+  <p><em>Gif 1. Plants Vs. Zombies: LDTS Edition Sneak Peak</em></p>
 </div>
 
 ---
@@ -26,9 +21,19 @@ Defend your lawn against waves of zombies by strategically placing plants. Manag
 
 ### Game Modes
 
+<div align="center">
+  <img src="imgs/Instructions.png" alt="Instructions and Controls" width="600"/>
+  <p><em>Fig 1. Instructions/Controls</em></p>
+</div>
+
 - **Plant Selection Phase**: Choose up to 9 plants before the game starts
 - **Playing Phase**: Defend against zombie waves
 - **Win/Loss System**: Complete 10 waves to win, zombies reach the house to lose
+
+<div align="center">
+  <img src="imgs/PlantSelection.png" alt="Plant Selection" width="500"/>
+  <p><em>Fig 2. Plant selection screen</em></p>
+</div>
 
 ### Arena
 
