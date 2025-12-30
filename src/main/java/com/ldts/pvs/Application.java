@@ -1,49 +1,45 @@
 package com.ldts.pvs;
 
 import com.ldts.pvs.controller.GameController;
+import com.ldts.pvs.controller.menus.*;
 import com.ldts.pvs.model.arena.Arena;
-import com.ldts.pvs.model.entities.plants.impl.*;
+import com.ldts.pvs.model.game.GamePhase;
 import com.ldts.pvs.model.game.GameState;
 import com.ldts.pvs.view.ArenaView;
 import com.ldts.pvs.view.HUDView;
 import com.ldts.pvs.view.LanternaGui;
+import com.ldts.pvs.view.menus.*;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
 import java.io.IOException;
-import java.util.Arrays;
 
 public class Application {
     public static void main(String[] args) throws IOException {
-        // Create arena with 12 columns and 5 lanes
-        Arena arena = new Arena(12, 5, 5);
+        // Initialize
         GameState gameState = new GameState();
-
-        // Setup initial hotbar (9 plants for demo)
-        gameState.setHotbar(Arrays.asList(
-                Sunflower.class,
-                Peashooter.class,
-                WallNut.class,
-                Repeater.class,
-                SnowPea.class,
-                Chomper.class,
-                Torchwood.class,
-                TallNut.class,
-                PotatoMine.class));
-
-        gameState.addSun(75);
-        // Create GUI and views (large terminal to fit all 5 lanes)
         LanternaGui gui = new LanternaGui(320, 250);
-        ArenaView arenaView = new ArenaView(gui.getSpriteLoader());
-        HUDView hudView = new HUDView();
 
-        // Create game controller
-        GameController gameController = new GameController(arena, gameState);
+        // Menu components
+        MainMenuView mainMenuView = new MainMenuView();
+        MainMenuController mainMenuController = new MainMenuController(gameState, mainMenuView);
 
-        // Start playing (skip plant selection for demo)
-        gameController.startPlaying();
+        PlantSelectionView plantSelectionView = new PlantSelectionView(gui.getSpriteLoader());
+        PlantSelectionController plantSelectionController = new PlantSelectionController(gameState, plantSelectionView);
 
-        // Main game loop
+        InstructionsView instructionsView = new InstructionsView();
+        InstructionsController instructionsController = new InstructionsController(gameState, instructionsView);
+
+        ResultMenuView resultMenuView = new ResultMenuView();
+        ResultMenuController resultMenuController = new ResultMenuController(gameState, resultMenuView);
+
+        // Game components (created lazily when starting game)
+        Arena arena = null;
+        GameController gameController = null;
+        ArenaView arenaView = null;
+        HUDView hudView = null;
+
+        // Main loop
         boolean running = true;
         long lastUpdate = System.currentTimeMillis();
 
@@ -52,54 +48,54 @@ public class Application {
             long deltaTime = currentTime - lastUpdate;
 
             if (deltaTime >= 50) { // ~20 FPS
-                // Process input
-                gameController.processInput(gui);
-
-                // Update game logic
-                gameController.update(deltaTime);
-
-                // Render
                 gui.clear();
-                arenaView.draw(gui.createTextGraphics(), arena);
-                hudView.draw(gui.createTextGraphics(), gameState);
+
+                switch (gameState.getPhase()) {
+                    case MAIN_MENU:
+                        // Reset game state when in menu
+                        arena = null;
+                        gameController = null;
+
+                        mainMenuController.processInput(gui);
+                        mainMenuView.draw(gui.createTextGraphics());
+                        break;
+
+                    case PLANT_SELECTION:
+                        plantSelectionController.processInput(gui);
+                        plantSelectionView.draw(gui.createTextGraphics(), gameState);
+                        break;
+
+                    case INSTRUCTIONS:
+                        instructionsController.processInput(gui);
+                        instructionsView.draw(gui.createTextGraphics());
+                        break;
+
+                    case PLAYING:
+                        // Initialize game components if first time
+                        if (arena == null) {
+                            arena = new Arena(12, 5, 5);
+                            gameController = new GameController(arena, gameState);
+                            arenaView = new ArenaView(gui.getSpriteLoader());
+                            hudView = new HUDView();
+                            gameController.startPlaying();
+                            gameState.addSun(75); // Starting sun
+                        }
+
+                        gameController.processInput(gui);
+                        gameController.update(deltaTime);
+                        arenaView.draw(gui.createTextGraphics(), arena);
+                        hudView.draw(gui.createTextGraphics(), gameState);
+                        break;
+
+                    case WON:
+                    case LOST:
+                        resultMenuController.processInput(gui);
+                        resultMenuView.draw(gui.createTextGraphics(), gameState.getPhase());
+                        break;
+                }
 
                 gui.refresh();
-
                 lastUpdate = currentTime;
-            }
-
-            // Check for quit
-            KeyStroke key = gui.getNextAction();
-            if (key != null && key.getKeyType() == KeyType.Character &&
-                    (key.getCharacter() == 'q' || key.getCharacter() == 'Q')) {
-                running = false;
-            }
-
-            // Check game state
-            if (gameState.getPhase() == GameState.GamePhase.WON) {
-                gui.drawText(60, 25, "YOU WON!", "YELLOW");
-                gui.refresh();
-                try {
-                    Thread.sleep(3000);
-                } catch (InterruptedException e) {
-                    // Ignore
-                }
-                running = false;
-            } else if (gameState.getPhase() == GameState.GamePhase.LOST) {
-                gui.drawText(60, 25, "GAME OVER!", "RED");
-                gui.refresh();
-                try {
-                    Thread.sleep(3000);
-                } catch (InterruptedException e) {
-                    // Ignore
-                }
-                running = false;
-            }
-
-            try {
-                Thread.sleep(10); // Prevent CPU overuse
-            } catch (InterruptedException e) {
-                break;
             }
         }
 
