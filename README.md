@@ -249,23 +249,9 @@ Comprehensive unit test suite covering core game mechanics:
 ### Test Coverage
 
 <div align="center">
-  <img src="imgs/testPackages.png" alt="Test Packages" width="700"/>
-  <p><em>Test organization by package structure</em></p>
+  <img src="imgs/PitTestReport.png" alt="Pit Test" width="700"/>
+  <p><em>Pit Test Report</em></p>
 </div>
-
-<div align="center">
-  <img src="imgs/testClasses.png" alt="Test Classes" width="700"/>
-  <p><em>Individual test classes and methods (26 tests total)</em></p>
-</div>
-
-**Test Suites:**
-- `GameStateTest` - Sun management, game phases, win/lose conditions
-- `ArenaTest` - Grid initialization, bounds checking, lawnmower verification  
-- `LaneTest` - Entity management, plant placement
-- `LawnMowerTest` - Activation mechanics, movement, single-use validation
-- `EntityTest` - Plant/Zombie behavior, damage system
-
----
 
 ## Evaluation
 
