@@ -15,20 +15,35 @@ public class ZombieRenderer extends EntityRenderer<Zombie> {
 
     @Override
     protected BufferedImage loadSprite(Zombie zombie) {
-        // Use zombie.png for all zombie types
-        return spriteLoader.loadSprite("com/ldts/pvs/resources/sprites/zombies/zombie.png");
+        String spritePath = getSpritePath(zombie);
+        return spriteLoader.loadSprite(spritePath);
     }
 
     @Override
     protected void renderPlaceholder(TextGraphics graphics, Zombie zombie, int x, int y) {
-        String symbol = "█"; // Filled block instead of 'Z'
+        String symbol = "█";
         String color = getZombieColor(zombie);
         drawPlaceholder(graphics, x, y, symbol, color);
     }
 
     private String getSpritePath(Zombie zombie) {
-        // All zombies use the same placeholder sprite
-        return "com/ldts/pvs/resources/sprites/zombies/zombie.png";
+        String spriteName;
+        if (zombie instanceof Gargantuar)
+            spriteName = "Gargantuar";
+        else if (zombie instanceof BucketZombie)
+            spriteName = "BucketZombie";
+        else if (zombie instanceof ConeheadZombie)
+            spriteName = "ConeZombie";
+        else if (zombie instanceof FootballZombie)
+            spriteName = "FootballZombie";
+        else if (zombie instanceof NewspaperZombie)
+            spriteName = "NewspaperZombie";
+        else if (zombie instanceof DancingZombie)
+            spriteName = "DancingZombie";
+        else
+            spriteName = "zombie";
+
+        return "com/ldts/pvs/resources/sprites/zombies/" + spriteName + ".png";
     }
 
     private String getZombieColor(Zombie zombie) {
@@ -40,6 +55,10 @@ public class ZombieRenderer extends EntityRenderer<Zombie> {
             return "yellow";
         if (zombie instanceof FootballZombie)
             return "magenta";
-        return "green"; // Basic zombie color
+        if (zombie instanceof NewspaperZombie)
+            return "white";
+        if (zombie instanceof DancingZombie)
+            return "magenta";
+        return "green"; // BasicZombie
     }
 }

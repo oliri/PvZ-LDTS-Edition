@@ -68,7 +68,12 @@ public class GameController {
             // Handle keyboard from Lanterna
             com.googlecode.lanterna.input.KeyStroke key = gui.getNextAction();
             if (key != null && key.getKeyType() == com.googlecode.lanterna.input.KeyType.Character) {
-                inputController.handleKeyPress(key.getCharacter());
+                char ch = key.getCharacter();
+                if (ch == 'q' || ch == 'Q') {
+                    gameState.setPhase(com.ldts.pvs.model.game.GamePhase.MAIN_MENU);
+                    return;
+                }
+                inputController.handleKeyPress(ch);
             }
         } catch (java.io.IOException e) {
             // Ignore
@@ -77,10 +82,9 @@ public class GameController {
         // Handle mouse from AWT (Lanterna doesn't support mouse natively)
         java.awt.event.MouseEvent mouseEvent = gui.pollMouseEvent();
         if (mouseEvent != null && mouseEvent.getID() == java.awt.event.MouseEvent.MOUSE_PRESSED) {
-            // Convert screen pixels to character coordinates
-            // Font size 10 monospaced ≈ 6 pixels wide, 12 pixels tall
-            int charX = mouseEvent.getX() / 6;
-            int charY = mouseEvent.getY() / 12;
+            // Use actual font metrics for accurate conversion
+            int charX = mouseEvent.getX() / gui.getFontWidth();
+            int charY = mouseEvent.getY() / gui.getFontHeight();
 
             inputController.handleMouseClick(charX, charY);
         }

@@ -6,15 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameState {
-    public enum GamePhase {
-        PLANT_SELECTION,
-        PLAYING,
-        WON,
-        LOST
-    }
-
     private int sunCount;
     private List<Class<? extends Plant>> hotbar;
+    private List<Class<? extends Plant>> selectedPlants; // For plant selection screen
     private int selectedHotbarIndex; // -1 = shovel, 0-8 = plant slot
     private int currentWave;
     private GamePhase phase;
@@ -22,9 +16,10 @@ public class GameState {
     public GameState() {
         this.sunCount = 50; // Starting sun
         this.hotbar = new ArrayList<>();
+        this.selectedPlants = new ArrayList<>();
         this.selectedHotbarIndex = -1;
         this.currentWave = 0;
-        this.phase = GamePhase.PLANT_SELECTION;
+        this.phase = GamePhase.MAIN_MENU; // Start at main menu
     }
 
     public void addSun(int amount) {
@@ -68,8 +63,19 @@ public class GameState {
         return null;
     }
 
+    // Phase transitions
+    public void setPhase(GamePhase phase) {
+        this.phase = phase;
+    }
+
+    public void startPlantSelection() {
+        this.phase = GamePhase.PLANT_SELECTION;
+        this.selectedPlants.clear();
+    }
+
     public void startPlaying() {
         this.phase = GamePhase.PLAYING;
+        this.hotbar = new ArrayList<>(selectedPlants);
     }
 
     public void win() {
@@ -78,6 +84,27 @@ public class GameState {
 
     public void lose() {
         this.phase = GamePhase.LOST;
+    }
+
+    // Plant selection
+    public void togglePlantSelection(Class<? extends Plant> plantClass) {
+        if (selectedPlants.contains(plantClass)) {
+            selectedPlants.remove(plantClass);
+        } else if (selectedPlants.size() < 9) {
+            selectedPlants.add(plantClass);
+        }
+    }
+
+    public boolean isPlantSelected(Class<? extends Plant> plantClass) {
+        return selectedPlants.contains(plantClass);
+    }
+
+    public int getPlantSelectionNumber(Class<? extends Plant> plantClass) {
+        return selectedPlants.indexOf(plantClass) + 1; // 1-indexed
+    }
+
+    public List<Class<? extends Plant>> getSelectedPlants() {
+        return selectedPlants;
     }
 
     public void nextWave() {

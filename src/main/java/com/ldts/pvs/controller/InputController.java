@@ -19,10 +19,7 @@ public class InputController {
 
     // Handle mouse click
     public void handleMouseClick(int screenX, int screenY) {
-        // Convert screen coordinates to game coordinates
-        // This will depend on UI layout
-
-        // Check if clicking hotbar
+        // Check if clicking hotbar (horizontal)
         if (isClickingHotbar(screenX, screenY)) {
             int hotbarIndex = getHotbarIndex(screenX, screenY);
             selectFromHotbar(hotbarIndex);
@@ -103,37 +100,45 @@ public class InputController {
         arena.removeSun(sun);
     }
 
-    // ArenaView layout constants (must match ArenaView!)
+    // Layout constants (must match views!)
     private static final int TILE_WIDTH = 16;
     private static final int TILE_HEIGHT = 16;
     private static final int GRID_START_X = 10;
     private static final int GRID_START_Y = 5;
-    private static final int HOTBAR_START_X = 10;
-    private static final int HOTBAR_Y = 2;
+
+    // Horizontal hotbar (must match HUDView!)
+    private static final int HOTBAR_Y = 3;
+    private static final int HOTBAR_START_X = 2;
+    private static final int SLOT_WIDTH = 15;
 
     private boolean isClickingHotbar(int screenX, int screenY) {
-        if (screenY != HOTBAR_Y)
+        // Check if clicking on hotbar line
+        if (screenY != HOTBAR_Y) {
             return false;
+        }
 
-        int hotbarWidth = gameState.getHotbar().size() * 4;
-        return screenX >= HOTBAR_START_X + 8 && screenX < HOTBAR_START_X + 8 + hotbarWidth;
+        int totalSlots = gameState.getHotbar().size() + 1; // +1 for shovel
+        int hotbarEndX = HOTBAR_START_X + (totalSlots * SLOT_WIDTH);
+
+        return screenX >= HOTBAR_START_X && screenX < hotbarEndX;
     }
 
     private int getHotbarIndex(int screenX, int screenY) {
-        if (!isClickingHotbar(screenX, screenY))
+        if (!isClickingHotbar(screenX, screenY)) {
             return -1;
-
-        int relativeX = screenX - (HOTBAR_START_X + 8);
-        int index = relativeX / 4;
-
-        if (index >= 0 && index < gameState.getHotbar().size()) {
-            return index;
         }
 
-        // Check shovel position
-        int shovelX = HOTBAR_START_X + 8 + (gameState.getHotbar().size() * 4);
-        if (screenX >= shovelX && screenX < shovelX + 3) {
-            return -1; // Shovel
+        int relativeX = screenX - HOTBAR_START_X;
+        int slotIndex = relativeX / SLOT_WIDTH;
+
+        // Check if it's a plant slot
+        if (slotIndex >= 0 && slotIndex < gameState.getHotbar().size()) {
+            return slotIndex;
+        }
+
+        // Check if it's the shovel slot (last slot)
+        if (slotIndex == gameState.getHotbar().size()) {
+            return -1; // -1 represents shovel
         }
 
         return -1;

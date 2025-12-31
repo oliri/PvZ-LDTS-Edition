@@ -34,6 +34,9 @@ public class LanternaGui implements Gui {
         this.screen = new TerminalScreen(terminal);
         this.spriteLoader = new SpriteImageLoader();
 
+        // Maximize window
+        terminal.setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
+
         setupMouseListener();
 
         screen.setCursorPosition(null);
@@ -54,6 +57,16 @@ public class LanternaGui implements Gui {
         MouseEvent event = lastMouseEvent;
         lastMouseEvent = null;
         return event;
+    }
+
+    // Get actual font cell width
+    public int getFontWidth() {
+        return 6; // Monospaced font size 10 ≈ 6px wide
+    }
+
+    // Get actual font cell height
+    public int getFontHeight() {
+        return 12; // Monospaced font size 10 ≈ 12px tall
     }
 
     @Override

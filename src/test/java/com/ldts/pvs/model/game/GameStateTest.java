@@ -37,24 +37,24 @@ class GameStateTest {
 
     @Test
     void testInitialPhase() {
-        assertEquals(GameState.GamePhase.PLANT_SELECTION, gameState.getPhase());
+        assertEquals(GamePhase.MAIN_MENU, gameState.getPhase());
     }
 
     @Test
     void testStartPlaying() {
         gameState.startPlaying();
-        assertEquals(GameState.GamePhase.PLAYING, gameState.getPhase());
+        assertEquals(GamePhase.PLAYING, gameState.getPhase());
     }
 
     @Test
     void testWin() {
         gameState.win();
-        assertEquals(GameState.GamePhase.WON, gameState.getPhase());
+        assertEquals(GamePhase.WON, gameState.getPhase());
     }
 
     @Test
     void testLose() {
         gameState.lose();
-        assertEquals(GameState.GamePhase.LOST, gameState.getPhase());
+        assertEquals(GamePhase.LOST, gameState.getPhase());
     }
 }
