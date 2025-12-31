@@ -20,7 +20,7 @@ public class MainMenuController {
 
     public void processInput(LanternaGui gui) {
         try {
-            // Keyboard
+            
             KeyStroke key = gui.getNextAction();
             if (key != null && key.getKeyType() == KeyType.ArrowUp) {
                 view.selectPrevious();
@@ -33,7 +33,7 @@ public class MainMenuController {
         } catch (Exception e) {
         }
 
-        // Mouse
+        
         MouseEvent mouseEvent = gui.pollMouseEvent();
         if (mouseEvent != null && mouseEvent.getID() == MouseEvent.MOUSE_PRESSED) {
             int charX = mouseEvent.getX() / gui.getFontWidth();
@@ -51,12 +51,12 @@ public class MainMenuController {
 
     private void activateSelected() {
         int selected = view.getSelected();
-        if (selected == 0) { // Play
+        if (selected == 0) { 
             gameState.setPhase(GamePhase.PLANT_SELECTION);
             gameState.startPlantSelection();
-        } else if (selected == 1) { // Instructions
+        } else if (selected == 1) { 
             gameState.setPhase(GamePhase.INSTRUCTIONS);
-        } else if (selected == 2) { // Quit
+        } else if (selected == 2) { 
             System.exit(0);
         }
     }

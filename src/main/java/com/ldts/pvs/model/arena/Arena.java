@@ -17,7 +17,7 @@ public class Arena {
         this.lanes = new ArrayList<>();
         this.suns = new ArrayList<>();
 
-        // Initialize lanes with lawnmowers
+        
         for (int i = 0; i < numLanes; i++) {
             Position lawnMowerPos = new Position(0, i);
             lanes.add(new Lane(i, lawnMowerPos));
@@ -25,7 +25,7 @@ public class Arena {
     }
 
     public boolean canPlacePlant(Position position) {
-        // Block lawnmower column (x=0)
+        
         if (position.getX() <= 0 || position.getX() >= width)
             return false;
         if (position.getY() < 0 || position.getY() >= lanes.size())
@@ -42,27 +42,27 @@ public class Arena {
         Lane lane = getLane(position.getY());
         plant.setPosition(position);
 
-        // Set lane reference for ranged plants so they can shoot
+        
         if (plant instanceof com.ldts.pvs.model.entities.plants.RangedPlant) {
             ((com.ldts.pvs.model.entities.plants.RangedPlant) plant).setLane(lane);
         }
 
-        // Set lane reference for short-ranged plants (Chomper) so they can attack
+        
         if (plant instanceof com.ldts.pvs.model.entities.plants.impl.Chomper) {
             ((com.ldts.pvs.model.entities.plants.impl.Chomper) plant).setLane(lane);
         }
 
-        // Set lane reference for PotatoMine to trigger arm timer
+        
         if (plant instanceof com.ldts.pvs.model.entities.plants.impl.PotatoMine) {
             ((com.ldts.pvs.model.entities.plants.impl.PotatoMine) plant).setLane(lane);
         }
 
-        // Set lane reference for Torchwood to intercept projectiles
+        
         if (plant instanceof com.ldts.pvs.model.entities.plants.impl.Torchwood) {
             ((com.ldts.pvs.model.entities.plants.impl.Torchwood) plant).setLane(lane);
         }
 
-        // Set arena reference for generator plants so they can spawn suns
+        
         if (plant instanceof com.ldts.pvs.model.entities.plants.GeneratorPlant) {
             ((com.ldts.pvs.model.entities.plants.GeneratorPlant) plant).setArena(this);
         }

@@ -3,8 +3,6 @@ package com.ldts.pvs.model.entities.plants.impl;
 import com.ldts.pvs.model.arena.Position;
 import com.ldts.pvs.model.entities.plants.RangedPlant;
 import com.ldts.pvs.model.entities.projectiles.impl.FrozenPea;
-
-// SnowPea - shoots frozen projectiles that slow zombies
 public class SnowPea extends RangedPlant {
     private static final int MAX_HEALTH = 100;
     private static final int COST = 175;

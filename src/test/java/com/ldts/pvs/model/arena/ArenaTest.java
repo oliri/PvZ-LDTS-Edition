@@ -46,4 +46,51 @@ class ArenaTest {
         assertFalse(arena.canPlacePlant(new Position(3, -1)));
         assertFalse(arena.canPlacePlant(new Position(3, 10)));
     }
+
+    @Test
+    void testAddSun() {
+        Sun sun = new Sun(new Position(5, 2));
+        arena.addSun(sun);
+        assertEquals(1, arena.getSuns().size());
+    }
+
+    @Test
+    void testRemoveSun() {
+        Sun sun = new Sun(new Position(5, 2));
+        arena.addSun(sun);
+        arena.removeSun(sun);
+        assertEquals(0, arena.getSuns().size());
+    }
+
+    @Test
+    void testGetAllLanes() {
+        assertEquals(5, arena.getLanes().size());
+    }
+
+    @Test
+    void testSpawnZombie() {
+        com.ldts.pvs.model.entities.zombies.impl.BasicZombie zombie = new com.ldts.pvs.model.entities.zombies.impl.BasicZombie(
+                new Position(11, 2));
+        arena.getLane(2).addZombie(zombie);
+        assertEquals(1, arena.getLane(2).getZombies().size());
+    }
+
+    @Test
+    void testGetWidth() {
+        assertEquals(9, arena.getWidth());
+    }
+
+    @Test
+    void testGetHeight() {
+        assertEquals(arena.getNumLanes(), 5);
+    }
+
+    @Test
+    void testMultipleSunsManagement() {
+        Sun sun1 = new Sun(new Position(2, 1));
+        Sun sun2 = new Sun(new Position(5, 3));
+        arena.addSun(sun1);
+        arena.addSun(sun2);
+        assertEquals(2, arena.getSuns().size());
+    }
 }

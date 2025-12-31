@@ -3,8 +3,6 @@ package com.ldts.pvs.model.entities.plants.impl;
 import com.ldts.pvs.model.arena.Position;
 import com.ldts.pvs.model.entities.plants.RangedPlant;
 import com.ldts.pvs.model.entities.projectiles.impl.Pea;
-
-// Repeater - shoots 2 peas in quick succession
 public class Repeater extends RangedPlant {
     private static final int MAX_HEALTH = 100;
     private static final int COST = 200;
@@ -29,12 +27,12 @@ public class Repeater extends RangedPlant {
                 lane.addProjectile(projectile);
                 shotCount++;
 
-                // After 2 shots, reset for next cycle
+                
                 if (shotCount >= 2) {
                     shoot(currentTime);
                     shotCount = 0;
                 } else {
-                    // Quick second shot (150ms delay)
+                    
                     lastShotTime = currentTime - (fireRate - 150);
                 }
             }

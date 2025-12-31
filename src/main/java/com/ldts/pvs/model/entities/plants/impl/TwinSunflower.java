@@ -2,8 +2,6 @@ package com.ldts.pvs.model.entities.plants.impl;
 
 import com.ldts.pvs.model.arena.Position;
 import com.ldts.pvs.model.entities.plants.GeneratorPlant;
-
-// TwinSunflower - generates more sun but costs more
 public class TwinSunflower extends GeneratorPlant {
     private static final int MAX_HEALTH = 50;
     private static final int COST = 150;

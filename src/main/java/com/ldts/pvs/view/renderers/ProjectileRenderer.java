@@ -21,14 +21,14 @@ public class ProjectileRenderer extends EntityRenderer<Projectile> {
         }
 
         if (sprite != null) {
-            // CENTER projectiles vertically (unlike plants/zombies which are
-            // bottom-aligned)
+            
+            
             int spriteHeight = sprite.getHeight();
-            int adjustedY = screenY + (16 - spriteHeight) / 2; // Center in 16-char tile
+            int adjustedY = screenY + (16 - spriteHeight) / 2; 
 
             spriteLoader.drawSprite(graphics, sprite, screenX, adjustedY);
         } else {
-            // Center placeholder vertically too
+            
             renderPlaceholder(graphics, entity, screenX, screenY + (16 - 8) / 2);
         }
     }
@@ -65,7 +65,7 @@ public class ProjectileRenderer extends EntityRenderer<Projectile> {
             return "❄";
         if (projectile instanceof FirePea)
             return "🔥";
-        return "•"; // Normal pea
+        return "•"; 
     }
 
     private String getProjectileColor(Projectile projectile) {
@@ -73,6 +73,6 @@ public class ProjectileRenderer extends EntityRenderer<Projectile> {
             return "cyan";
         if (projectile instanceof FirePea)
             return "red";
-        return "green"; // Normal pea
+        return "green"; 
     }
 }

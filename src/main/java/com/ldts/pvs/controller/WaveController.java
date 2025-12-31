@@ -16,8 +16,8 @@ public class WaveController {
     private int zombiesSpawnedThisWave;
     private int zombiesToSpawnThisWave;
 
-    private static final long INITIAL_DELAY = 60000; // 60 seconds (1 minute) delay before first wave
-    private static final long WAVE_INTERVAL = 10000; // 10 seconds between waves
+    private static final long INITIAL_DELAY = 60000; 
+    private static final long WAVE_INTERVAL = 10000; 
 
     private long lastWaveEndTime = 0;
     private boolean waveJustCompleted = false;
@@ -37,23 +37,23 @@ public class WaveController {
     }
 
     public void update(long currentTime) {
-        // Initialize game start time on first update
+        
         if (gameStartTime == 0) {
             gameStartTime = currentTime;
             lastSpawnTime = currentTime;
         }
 
-        // Wait for initial delay before spawning any zombies
+        
         if (!initialDelayComplete) {
             if (currentTime - gameStartTime >= INITIAL_DELAY) {
                 initialDelayComplete = true;
-                lastSpawnTime = currentTime; // Reset spawn timer
+                lastSpawnTime = currentTime; 
             } else {
-                return; // Don't spawn zombies during initial delay
+                return; 
             }
         }
 
-        // Check if it's time to spawn a zombie
+        
         long timeSinceLastSpawn = currentTime - lastSpawnTime;
         long spawnInterval = getSpawnInterval();
 
@@ -69,7 +69,7 @@ public class WaveController {
         this.zombiesSpawnedThisWave = 0;
         this.zombiesToSpawnThisWave = calculateZombiesForWave(waveNumber);
         this.lastSpawnTime = System.currentTimeMillis();
-        this.waveJustCompleted = false; // Reset flag for new wave
+        this.waveJustCompleted = false; 
         this.lastWaveEndTime = 0;
     }
 
@@ -78,14 +78,14 @@ public class WaveController {
             return false;
         }
 
-        // Check if all zombies are dead
+        
         for (Lane lane : arena.getLanes()) {
             if (!lane.getZombies().isEmpty()) {
                 return false;
             }
         }
 
-        // Mark when wave completed
+        
         if (!waveJustCompleted) {
             waveJustCompleted = true;
             lastWaveEndTime = System.currentTimeMillis();
@@ -94,7 +94,7 @@ public class WaveController {
         return true;
     }
 
-    // Check if enough time has passed to start next wave
+    
     public boolean canStartNextWave() {
         if (!waveJustCompleted) {
             return false;
@@ -105,14 +105,14 @@ public class WaveController {
     }
 
     private void spawnZombie() {
-        // Pick random lane
+        
         int laneIndex = random.nextInt(arena.getNumLanes());
         Lane lane = arena.getLane(laneIndex);
 
-        // Spawn position at the right edge
+        
         Position spawnPos = new Position(arena.getWidth() - 1, laneIndex);
 
-        // Create zombie based on wave difficulty
+        
         Zombie zombie = createZombieForWave(currentWave, spawnPos);
         lane.addZombie(zombie);
     }
@@ -120,12 +120,12 @@ public class WaveController {
     private Zombie createZombieForWave(int wave, Position position) {
         int zombieType = random.nextInt(100);
 
-        // Wave 1-2: Only basic zombies
+        
         if (wave <= 2) {
             return new BasicZombie(position);
         }
 
-        // Wave 3-5: Add coneheads
+        
         if (wave <= 5) {
             if (zombieType < 70) {
                 return new BasicZombie(position);
@@ -134,7 +134,7 @@ public class WaveController {
             }
         }
 
-        // Wave 6-10: Add more variety
+        
         if (wave <= 10) {
             if (zombieType < 50) {
                 return new BasicZombie(position);
@@ -147,7 +147,7 @@ public class WaveController {
             }
         }
 
-        // Wave 11+: All types
+        
         if (zombieType < 40) {
             return new BasicZombie(position);
         } else if (zombieType < 60) {
@@ -164,12 +164,12 @@ public class WaveController {
     }
 
     private int calculateZombiesForWave(int wave) {
-        // More zombies each wave
+        
         return 5 + (wave * 2);
     }
 
     private long getSpawnInterval() {
-        // Faster spawning in later waves
+        
         return Math.max(2000, 5000 - (currentWave * 200));
     }
 

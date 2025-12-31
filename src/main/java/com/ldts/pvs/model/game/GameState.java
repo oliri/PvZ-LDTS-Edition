@@ -8,18 +8,18 @@ import java.util.List;
 public class GameState {
     private int sunCount;
     private List<Class<? extends Plant>> hotbar;
-    private List<Class<? extends Plant>> selectedPlants; // For plant selection screen
-    private int selectedHotbarIndex; // -1 = shovel, 0-8 = plant slot
+    private List<Class<? extends Plant>> selectedPlants; 
+    private int selectedHotbarIndex; 
     private int currentWave;
     private GamePhase phase;
 
     public GameState() {
-        this.sunCount = 50; // Starting sun
+        this.sunCount = 50; 
         this.hotbar = new ArrayList<>();
         this.selectedPlants = new ArrayList<>();
         this.selectedHotbarIndex = -1;
         this.currentWave = 0;
-        this.phase = GamePhase.MAIN_MENU; // Start at main menu
+        this.phase = GamePhase.MAIN_MENU; 
     }
 
     public void addSun(int amount) {
@@ -63,7 +63,7 @@ public class GameState {
         return null;
     }
 
-    // Phase transitions
+    
     public void setPhase(GamePhase phase) {
         this.phase = phase;
     }
@@ -86,7 +86,7 @@ public class GameState {
         this.phase = GamePhase.LOST;
     }
 
-    // Plant selection
+    
     public void togglePlantSelection(Class<? extends Plant> plantClass) {
         if (selectedPlants.contains(plantClass)) {
             selectedPlants.remove(plantClass);
@@ -100,7 +100,7 @@ public class GameState {
     }
 
     public int getPlantSelectionNumber(Class<? extends Plant> plantClass) {
-        return selectedPlants.indexOf(plantClass) + 1; // 1-indexed
+        return selectedPlants.indexOf(plantClass) + 1; 
     }
 
     public List<Class<? extends Plant>> getSelectedPlants() {
@@ -111,7 +111,7 @@ public class GameState {
         this.currentWave++;
     }
 
-    // Getters
+    
     public int getSunCount() {
         return sunCount;
     }

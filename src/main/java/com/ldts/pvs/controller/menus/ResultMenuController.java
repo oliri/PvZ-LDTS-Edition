@@ -20,7 +20,7 @@ public class ResultMenuController {
 
     public void processInput(LanternaGui gui) {
         try {
-            // Keyboard
+            
             KeyStroke key = gui.getNextAction();
             if (key != null) {
                 if (key.getKeyType() == KeyType.ArrowUp) {
@@ -35,7 +35,7 @@ public class ResultMenuController {
         } catch (Exception e) {
         }
 
-        // Mouse
+        
         MouseEvent mouseEvent = gui.pollMouseEvent();
         if (mouseEvent != null && mouseEvent.getID() == MouseEvent.MOUSE_PRESSED) {
             int charX = mouseEvent.getX() / gui.getFontWidth();
@@ -53,9 +53,9 @@ public class ResultMenuController {
 
     private void activateSelected() {
         int selected = view.getSelected();
-        if (selected == 0) { // Back to Menu
+        if (selected == 0) { 
             gameState.setPhase(GamePhase.MAIN_MENU);
-        } else if (selected == 1) { // Quit
+        } else if (selected == 1) { 
             System.exit(0);
         }
     }

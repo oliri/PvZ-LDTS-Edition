@@ -13,10 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlantSelectionView {
-    private static final int GRID_START_X = 20; // Moved left to fit larger grid
+    private static final int GRID_START_X = 20; 
     private static final int GRID_START_Y = 8;
-    private static final int CELL_WIDTH = 24; // Wider for 16px sprite + margins
-    private static final int CELL_HEIGHT = 20; // Taller for 16px sprite + text
+    private static final int CELL_WIDTH = 24; 
+    private static final int CELL_HEIGHT = 20; 
     private static final int COLS = 5;
 
     private int selectedRow = 0;
@@ -28,7 +28,7 @@ public class PlantSelectionView {
     public PlantSelectionView(SpriteImageLoader spriteLoader) {
         this.spriteLoader = spriteLoader;
 
-        // Add all available plants
+        
         allPlants.add(Sunflower.class);
         allPlants.add(TwinSunflower.class);
         allPlants.add(Peashooter.class);
@@ -42,11 +42,11 @@ public class PlantSelectionView {
     }
 
     public void draw(TextGraphics graphics, GameState gameState) {
-        // Title with highlighted plant cost
+        
         graphics.setForegroundColor(TextColor.ANSI.CYAN);
         String title = "SELECT YOUR PLANTS (" + gameState.getSelectedPlants().size() + "/9)";
 
-        // Show cost of currently highlighted plant
+        
         Class<? extends Plant> highlighted = getSelectedPlant();
         if (highlighted != null) {
             int cost = PlantCosts.getCost(highlighted);
@@ -55,7 +55,7 @@ public class PlantSelectionView {
         title += " - Press R when ready";
         graphics.putString(GRID_START_X, 5, title);
 
-        // Grid
+        
         for (int i = 0; i < allPlants.size(); i++) {
             int row = i / COLS;
             int col = i % COLS;
@@ -66,7 +66,7 @@ public class PlantSelectionView {
             boolean isSelected = gameState.isPlantSelected(plantClass);
             boolean isHighlighted = (row == selectedRow && col == selectedCol);
 
-            // Border color
+            
             if (isHighlighted) {
                 graphics.setForegroundColor(TextColor.ANSI.YELLOW);
             } else if (isSelected) {
@@ -75,32 +75,32 @@ public class PlantSelectionView {
                 graphics.setForegroundColor(TextColor.ANSI.WHITE);
             }
 
-            // Draw tall box
+            
             graphics.putString(x, y, "┌──────────────────────┐");
             for (int dy = 1; dy < CELL_HEIGHT - 1; dy++) {
                 graphics.putString(x, y + dy, "│                      │");
             }
             graphics.putString(x, y + CELL_HEIGHT - 1, "└──────────────────────┘");
 
-            // Load and draw sprite (centered)
+            
             String spriteName = getSpriteName(plantClass);
             BufferedImage sprite = spriteLoader.loadSprite(spriteName);
             if (sprite != null) {
-                // Center sprite in cell
-                // Cell inner width 22, height 18. Sprite 16x16.
-                // X offset: (22-16)/2 = 3 -> x + 1 + 3 = x + 4
-                // Y offset: (18-16)/2 = 1 -> y + 1 + 1 = y + 2
+                
+                
+                
+                
                 spriteLoader.drawSprite(graphics, sprite, x + 4, y + 2);
             } else {
                 graphics.putString(x + 10, y + 8, "?");
             }
 
-            // Plant name at bottom
+            
             String name = plantClass.getSimpleName();
             graphics.setForegroundColor(TextColor.ANSI.WHITE);
             graphics.putString(x + 2, y + CELL_HEIGHT - 2, name.substring(0, Math.min(20, name.length())));
 
-            // Selection number in top-left
+            
             if (isSelected) {
                 int num = gameState.getPlantSelectionNumber(plantClass);
                 graphics.setForegroundColor(TextColor.ANSI.GREEN_BRIGHT);
@@ -111,8 +111,8 @@ public class PlantSelectionView {
 
     private String getSpriteName(Class<? extends Plant> plantClass) {
         String name = plantClass.getSimpleName();
-        // Lowercase first letter to match file names (e.g. TwinSunflower ->
-        // twinSunflower.png)
+        
+        
         String fileName = Character.toLowerCase(name.charAt(0)) + name.substring(1) + ".png";
         return "com/ldts/pvs/resources/sprites/plants/" + fileName;
     }
@@ -124,7 +124,7 @@ public class PlantSelectionView {
         int totalPlants = allPlants.size();
         int rows = (totalPlants + COLS - 1) / COLS;
 
-        // Wrap around
+        
         if (selectedRow < 0)
             selectedRow = rows - 1;
         if (selectedRow >= rows)
@@ -134,7 +134,7 @@ public class PlantSelectionView {
         if (selectedCol >= COLS)
             selectedCol = 0;
 
-        // Bounds check
+        
         int index = selectedRow * COLS + selectedCol;
         if (index >= totalPlants) {
             selectedRow = 0;

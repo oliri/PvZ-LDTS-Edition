@@ -3,8 +3,6 @@ package com.ldts.pvs.model.entities.plants;
 import com.ldts.pvs.model.arena.Arena;
 import com.ldts.pvs.model.arena.Position;
 import com.ldts.pvs.model.arena.Sun;
-
-// Base class for plants that generate sun
 public abstract class GeneratorPlant extends Plant {
     protected int generateAmount;
     protected long generateInterval;
@@ -20,7 +18,7 @@ public abstract class GeneratorPlant extends Plant {
 
     public void setArena(Arena arena) {
         this.arena = arena;
-        this.lastGenerateTime = System.currentTimeMillis(); // Prevent immediate generation
+        this.lastGenerateTime = System.currentTimeMillis(); 
     }
 
     @Override
@@ -30,9 +28,9 @@ public abstract class GeneratorPlant extends Plant {
 
         long currentTime = System.currentTimeMillis();
 
-        // Generate sun at regular intervals
+        
         if (currentTime - lastGenerateTime >= generateInterval) {
-            arena.addSun(new Sun(position)); // Sun constructor only takes position
+            arena.addSun(new Sun(position)); 
             lastGenerateTime = currentTime;
         }
     }

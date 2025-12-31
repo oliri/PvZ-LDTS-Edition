@@ -13,7 +13,7 @@ public abstract class TankZombie extends Zombie {
     @Override
     public void takeDamage(int damage) {
         if (armor > 0) {
-            // Armor absorbs damage first
+            
             int armorDamage = Math.min(armor, damage);
             armor -= armorDamage;
             damage -= armorDamage;

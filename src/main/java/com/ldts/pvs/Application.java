@@ -16,11 +16,11 @@ import java.io.IOException;
 
 public class Application {
     public static void main(String[] args) throws IOException {
-        // Initialize
+        
         GameState gameState = new GameState();
         LanternaGui gui = new LanternaGui(320, 250);
 
-        // Menu components
+        
         MainMenuView mainMenuView = new MainMenuView();
         MainMenuController mainMenuController = new MainMenuController(gameState, mainMenuView);
 
@@ -33,13 +33,13 @@ public class Application {
         ResultMenuView resultMenuView = new ResultMenuView();
         ResultMenuController resultMenuController = new ResultMenuController(gameState, resultMenuView);
 
-        // Game components (created lazily when starting game)
+        
         Arena arena = null;
         GameController gameController = null;
         ArenaView arenaView = null;
         HUDView hudView = null;
 
-        // Main loop
+        
         boolean running = true;
         long lastUpdate = System.currentTimeMillis();
 
@@ -47,12 +47,12 @@ public class Application {
             long currentTime = System.currentTimeMillis();
             long deltaTime = currentTime - lastUpdate;
 
-            if (deltaTime >= 50) { // ~20 FPS
+            if (deltaTime >= 50) { 
                 gui.clear();
 
                 switch (gameState.getPhase()) {
                     case MAIN_MENU:
-                        // Reset game state when in menu
+                        
                         arena = null;
                         gameController = null;
 
@@ -71,14 +71,14 @@ public class Application {
                         break;
 
                     case PLAYING:
-                        // Initialize game components if first time
+                        
                         if (arena == null) {
                             arena = new Arena(12, 5, 5);
                             gameController = new GameController(arena, gameState);
                             arenaView = new ArenaView(gui.getSpriteLoader());
                             hudView = new HUDView();
                             gameController.startPlaying();
-                            gameState.addSun(75); // Starting sun
+                            gameState.addSun(75); 
                         }
 
                         gameController.processInput(gui);

@@ -19,7 +19,7 @@ public class PlantSelectionController {
 
     public void processInput(LanternaGui gui) {
         try {
-            // Keyboard
+            
             KeyStroke key = gui.getNextAction();
             if (key != null) {
                 if (key.getKeyType() == KeyType.ArrowUp)
@@ -37,7 +37,7 @@ public class PlantSelectionController {
                         gameState.togglePlantSelection(plant);
                     }
                 }
-                // R key to activate Ready
+                
                 else if (key.getCharacter() != null && (key.getCharacter() == 'r' || key.getCharacter() == 'R')) {
                     if (gameState.getSelectedPlants().size() > 0) {
                         gameState.startPlaying();
@@ -47,13 +47,13 @@ public class PlantSelectionController {
         } catch (Exception e) {
         }
 
-        // Mouse - only for plant selection
+        
         java.awt.event.MouseEvent mouseEvent = gui.pollMouseEvent();
         if (mouseEvent != null && mouseEvent.getID() == java.awt.event.MouseEvent.MOUSE_PRESSED) {
             int charX = mouseEvent.getX() / gui.getFontWidth();
             int charY = mouseEvent.getY() / gui.getFontHeight();
 
-            // Check plant click only
+            
             Class<? extends Plant> plant = view.getPlantAt(charX, charY);
             if (plant != null) {
                 gameState.togglePlantSelection(plant);
