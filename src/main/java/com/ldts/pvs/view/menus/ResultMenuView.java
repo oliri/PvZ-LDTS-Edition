@@ -9,15 +9,15 @@ public class ResultMenuView {
     private static final int TITLE_Y = 15;
     private static final int MENU_START_Y = 25;
 
-    private int selectedOption = 0; // 0=Back to Menu, 1=Quit
+    private int selectedOption = 0; 
 
     public void draw(TextGraphics graphics, GamePhase phase) {
-        // Title
+        
         String title = (phase == GamePhase.WON) ? "YOU WON!" : "GAME OVER";
         graphics.setForegroundColor(phase == GamePhase.WON ? TextColor.ANSI.GREEN_BRIGHT : TextColor.ANSI.RED_BRIGHT);
         graphics.putString(CENTER_X - title.length() / 2, TITLE_Y, title);
 
-        // Menu options
+        
         drawOption(graphics, 0, "BACK TO MENU", MENU_START_Y);
         drawOption(graphics, 1, "QUIT", MENU_START_Y + 2);
     }
@@ -51,7 +51,7 @@ public class ResultMenuView {
         return selectedOption;
     }
 
-    // Hitbox detection
+    
     public boolean isClickingOption(int x, int y, int option) {
         int optionY = MENU_START_Y + option * 2;
         String[] texts = { "BACK TO MENU", "QUIT" };

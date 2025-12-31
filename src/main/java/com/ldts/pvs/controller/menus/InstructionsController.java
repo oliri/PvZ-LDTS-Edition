@@ -18,7 +18,7 @@ public class InstructionsController {
 
     public void processInput(LanternaGui gui) {
         try {
-            // Keyboard - Enter, Esc, or Backspace to go back
+            
             KeyStroke key = gui.getNextAction();
             if (key != null) {
                 if (key.getKeyType() == KeyType.Enter ||
@@ -31,7 +31,7 @@ public class InstructionsController {
         } catch (Exception e) {
         }
 
-        // Mouse
+        
         java.awt.event.MouseEvent mouseEvent = gui.pollMouseEvent();
         if (mouseEvent != null && mouseEvent.getID() == java.awt.event.MouseEvent.MOUSE_PRESSED) {
             int charX = mouseEvent.getX() / gui.getFontWidth();

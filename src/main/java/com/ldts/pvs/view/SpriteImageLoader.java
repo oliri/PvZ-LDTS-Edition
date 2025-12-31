@@ -35,30 +35,30 @@ public class SpriteImageLoader {
 
             BufferedImage originalImage = ImageIO.read(stream);
 
-            // Flip zombie sprites horizontally so they face left
+            
             boolean isZombie = path.contains("zombies/");
             if (isZombie) {
                 originalImage = flipHorizontally(originalImage);
             }
 
-            // Determine target size based on sprite type
+            
             int targetSize;
             boolean isPlantOrZombie = path.contains("plants/") || path.contains("zombies/");
             boolean isProjectileOrSun = path.contains("projectiles/") || path.contains("sprites/sun.png")
                     || path.contains("lawnMower");
 
             if (isPlantOrZombie) {
-                targetSize = 16; // Plants and zombies: 16x16
+                targetSize = 16; 
             } else if (isProjectileOrSun) {
-                targetSize = 8; // Projectiles, suns, lawnmowers: 8x8
+                targetSize = 8; 
             } else {
-                targetSize = 16; // Default to 16x16
+                targetSize = 16; 
             }
 
-            // Scale if needed
+            
             BufferedImage scaledImage;
             if (originalImage.getWidth() == targetSize && originalImage.getHeight() == targetSize) {
-                scaledImage = originalImage; // No scaling needed
+                scaledImage = originalImage; 
             } else {
                 scaledImage = new BufferedImage(targetSize, targetSize, BufferedImage.TYPE_INT_ARGB);
                 Graphics2D g2d = scaledImage.createGraphics();
@@ -97,22 +97,22 @@ public class SpriteImageLoader {
             for (int x = 0; x < width; x++) {
                 int a = sprite.getRGB(x, y);
 
-                // Extract alpha and RGB components
+                
                 int alpha = (a >> 24) & 0xff;
                 int red = (a >> 16) & 255;
                 int green = (a >> 8) & 255;
                 int blue = a & 255;
 
-                // Skip transparent pixels
+                
                 if (alpha == 0)
                     continue;
 
-                // Create solid color pixel using space character with colored background
+                
                 TextColor color = new TextColor.RGB(red, green, blue);
                 com.googlecode.lanterna.TextCharacter c = new com.googlecode.lanterna.TextCharacter(
                         ' ',
-                        color, // foreground
-                        color // background (same as foreground for solid pixel)
+                        color, 
+                        color 
                 );
 
                 graphics.setCharacter(screenX + x, screenY + y, c);
@@ -123,7 +123,7 @@ public class SpriteImageLoader {
     private BufferedImage createPlaceholder(int width, int height) {
         BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
 
-        // Create simple colored square as placeholder
+        
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 if (x == 0 || x == width - 1 || y == 0 || y == height - 1) {

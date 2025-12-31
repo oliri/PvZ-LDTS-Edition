@@ -59,6 +59,6 @@ public class ZombieRenderer extends EntityRenderer<Zombie> {
             return "white";
         if (zombie instanceof DancingZombie)
             return "magenta";
-        return "green"; // BasicZombie
+        return "green"; 
     }
 }

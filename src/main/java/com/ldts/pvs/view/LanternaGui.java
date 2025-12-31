@@ -20,7 +20,7 @@ public class LanternaGui implements Gui {
     private MouseEvent lastMouseEvent;
 
     public LanternaGui(int width, int height) throws IOException {
-        // Create small font for more screen space (size 10 = readable but compact)
+        
         java.awt.Font font = new java.awt.Font("Monospaced", java.awt.Font.PLAIN, 10);
         com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration fontConfig = com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration
                 .newInstance(font);
@@ -34,7 +34,7 @@ public class LanternaGui implements Gui {
         this.screen = new TerminalScreen(terminal);
         this.spriteLoader = new SpriteImageLoader();
 
-        // Maximize window
+        
         terminal.setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
 
         setupMouseListener();
@@ -59,14 +59,14 @@ public class LanternaGui implements Gui {
         return event;
     }
 
-    // Get actual font cell width
+    
     public int getFontWidth() {
-        return 6; // Monospaced font size 10 ≈ 6px wide
+        return 6; 
     }
 
-    // Get actual font cell height
+    
     public int getFontHeight() {
-        return 12; // Monospaced font size 10 ≈ 12px tall
+        return 12; 
     }
 
     @Override

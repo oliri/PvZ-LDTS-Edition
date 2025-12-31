@@ -8,15 +8,15 @@ public class MainMenuView {
     private static final int TITLE_Y = 15;
     private static final int MENU_START_Y = 25;
 
-    private int selectedOption = 0; // 0=Play, 1=Instructions, 2=Quit
+    private int selectedOption = 0; 
 
     public void draw(TextGraphics graphics) {
-        // Title
+        
         graphics.setForegroundColor(TextColor.ANSI.GREEN_BRIGHT);
         String title = "PLANTS VS ZOMBIES";
         graphics.putString(CENTER_X - title.length() / 2, TITLE_Y, title);
 
-        // Menu options
+        
         drawOption(graphics, 0, "PLAY", MENU_START_Y);
         drawOption(graphics, 1, "INSTRUCTIONS", MENU_START_Y + 2);
         drawOption(graphics, 2, "QUIT", MENU_START_Y + 4);
@@ -51,7 +51,7 @@ public class MainMenuView {
         return selectedOption;
     }
 
-    // Hitbox detection
+    
     public boolean isClickingOption(int x, int y, int option) {
         int optionY = MENU_START_Y + option * 2;
         String[] texts = { "PLAY", "INSTRUCTIONS", "QUIT" };

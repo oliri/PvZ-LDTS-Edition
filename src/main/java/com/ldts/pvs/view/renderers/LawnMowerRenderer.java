@@ -20,7 +20,7 @@ public class LawnMowerRenderer extends EntityRenderer<LawnMower> {
     @Override
     protected void renderPlaceholder(TextGraphics graphics, LawnMower lawnMower, int x, int y) {
         if (lawnMower.isUsed()) {
-            return; // Don't render used lawnmowers
+            return; 
         }
         drawPlaceholder(graphics, x, y, "🚜", "white");
     }

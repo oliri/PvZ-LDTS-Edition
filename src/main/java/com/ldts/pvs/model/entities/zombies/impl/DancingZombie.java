@@ -18,7 +18,7 @@ public class DancingZombie extends SpecialZombie {
     }
 
     public void summonBackup() {
-        // TODO: Logic to spawn backup dancer zombies
+        
         hasBackupDancers = false;
     }
 }

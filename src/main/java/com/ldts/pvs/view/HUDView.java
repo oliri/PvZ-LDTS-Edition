@@ -19,22 +19,22 @@ public class HUDView {
     }
 
     private void drawGameInfo(TextGraphics graphics, GameState gameState) {
-        // Sun count
+        
         graphics.setForegroundColor(TextColor.ANSI.YELLOW_BRIGHT);
         graphics.putString(2, HUD_Y, "☀ Sun: " + gameState.getSunCount());
 
-        // Selected plant cost (if any)
+        
         if (gameState.getSelectedPlant() != null) {
             int cost = PlantCosts.getCost(gameState.getSelectedPlant());
             graphics.setForegroundColor(TextColor.ANSI.CYAN);
             graphics.putString(18, HUD_Y, "Cost: " + cost);
         }
 
-        // Wave info
+        
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
         graphics.putString(32, HUD_Y, "Wave: " + gameState.getCurrentWave());
 
-        // Quit instruction
+        
         graphics.setForegroundColor(TextColor.ANSI.CYAN);
         graphics.putString(150, HUD_Y, "Q: Quit | Click/1-9: Select | S: Shovel");
     }
@@ -43,20 +43,20 @@ public class HUDView {
         List<Class<? extends Plant>> hotbar = gameState.getHotbar();
         int selectedIndex = gameState.getSelectedHotbarIndex();
 
-        // Draw separator
+        
         graphics.setForegroundColor(TextColor.ANSI.WHITE);
         graphics.putString(HOTBAR_START_X, HOTBAR_Y - 1,
                 "═══════════════════════════════════════════════════════════════════════════════════════════");
 
         int x = HOTBAR_START_X;
 
-        // Draw each plant slot (large clickable area)
+        
         for (int i = 0; i < hotbar.size(); i++) {
             String plantName = hotbar.get(i).getSimpleName();
             String slotText = String.format("%d:%-11s", (i + 1),
                     plantName.substring(0, Math.min(11, plantName.length())));
 
-            // Highlight selected slot
+            
             if (i == selectedIndex) {
                 graphics.setForegroundColor(TextColor.ANSI.GREEN_BRIGHT);
                 graphics.putString(x, HOTBAR_Y, "[" + slotText + "]");
@@ -65,10 +65,10 @@ public class HUDView {
                 graphics.putString(x, HOTBAR_Y, " " + slotText + " ");
             }
 
-            x += 15; // 15 chars per slot (large for easy clicking)
+            x += 15; 
         }
 
-        // Draw shovel slot
+        
         String shovelText = "S:Shovel    ";
         if (selectedIndex == -1) {
             graphics.setForegroundColor(TextColor.ANSI.RED_BRIGHT);
@@ -79,7 +79,7 @@ public class HUDView {
         }
     }
 
-    // Expose constants for InputController
+    
     public static int getHotbarY() {
         return HOTBAR_Y;
     }
@@ -89,6 +89,6 @@ public class HUDView {
     }
 
     public static int getSlotWidth() {
-        return 15; // Each slot is 15 chars wide
+        return 15; 
     }
 }

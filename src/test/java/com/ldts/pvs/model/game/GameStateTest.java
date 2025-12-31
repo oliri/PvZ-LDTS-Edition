@@ -2,6 +2,7 @@ package com.ldts.pvs.model.game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameStateTest {
@@ -56,5 +57,57 @@ class GameStateTest {
     void testLose() {
         gameState.lose();
         assertEquals(GamePhase.LOST, gameState.getPhase());
+    }
+
+    @Test
+    void testSelectPlant() {
+        gameState.togglePlantSelection(com.ldts.pvs.model.entities.plants.impl.Sunflower.class);
+        assertEquals(1, gameState.getSelectedPlants().size());
+    }
+
+    @Test
+    void testDeselectPlant() {
+        gameState.togglePlantSelection(com.ldts.pvs.model.entities.plants.impl.Peashooter.class);
+        gameState.togglePlantSelection(com.ldts.pvs.model.entities.plants.impl.Peashooter.class);
+        assertEquals(0, gameState.getSelectedPlants().size());
+    }
+
+    @Test
+    void testCannotSelectMoreThan9Plants() {
+        for (int i = 0; i < 10; i++) {
+            gameState.togglePlantSelection(com.ldts.pvs.model.entities.plants.impl.Sunflower.class);
+        }
+        assertTrue(gameState.getSelectedPlants().size() <= 9);
+    }
+
+    @Test
+    void testSetPhase() {
+        gameState.setPhase(GamePhase.INSTRUCTIONS);
+        assertEquals(GamePhase.INSTRUCTIONS, gameState.getPhase());
+    }
+
+    @Test
+    void testStartPlantSelection() {
+        gameState.startPlantSelection();
+        assertEquals(GamePhase.PLANT_SELECTION, gameState.getPhase());
+    }
+
+    @Test
+    void testSelectHotbarSlot() {
+        gameState.setHotbar(List.of(com.ldts.pvs.model.entities.plants.impl.Sunflower.class));
+        gameState.selectHotbarSlot(0);
+        assertEquals(0, gameState.getSelectedHotbarIndex());
+    }
+
+    @Test
+    void testSelectShovel() {
+        gameState.selectShovel();
+        assertTrue(gameState.isShovelSelected());
+    }
+
+    @Test
+    void testNextWave() {
+        gameState.nextWave();
+        assertEquals(1, gameState.getCurrentWave());
     }
 }

@@ -13,7 +13,7 @@ public abstract class EntityRenderer<T extends GameEntity> {
 
     public EntityRenderer(SpriteImageLoader spriteLoader) {
         this.spriteLoader = spriteLoader;
-        this.useSprites = true; // Set to false to use placeholders only
+        this.useSprites = true; 
     }
 
     public void render(TextGraphics graphics, T entity, int screenX, int screenY) {
@@ -23,14 +23,14 @@ public abstract class EntityRenderer<T extends GameEntity> {
         }
 
         if (sprite != null) {
-            // Bottom-align sprites: taller sprites should align with ground
+            
             int spriteHeight = sprite.getHeight();
-            int adjustedY = screenY + 16 - spriteHeight; // 16 = TILE_HEIGHT
+            int adjustedY = screenY + 16 - spriteHeight; 
 
             spriteLoader.drawSprite(graphics, sprite, screenX, adjustedY);
         } else {
-            // Fallback to placeholder at bottom of tile
-            renderPlaceholder(graphics, entity, screenX, screenY + 16 - 8); // Placeholder at bottom
+            
+            renderPlaceholder(graphics, entity, screenX, screenY + 16 - 8); 
         }
     }
 

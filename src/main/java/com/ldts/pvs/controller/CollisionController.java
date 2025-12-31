@@ -26,12 +26,12 @@ public class CollisionController {
                 if (projectile.getPosition().equals(zombie.getPosition())) {
                     String projectileType = projectile.getClass().getSimpleName();
 
-                    // Apply different effects based on projectile type
+                    
                     if (projectileType.equals("FrozenPea")) {
                         zombie.takeDamage(projectile.getDamage());
-                        zombie.applySlow(); // Slow effect for 3 seconds
+                        zombie.applySlow(); 
                     } else if (projectileType.equals("FirePea")) {
-                        zombie.takeDamage(projectile.getDamage() * 2); // Double damage
+                        zombie.takeDamage(projectile.getDamage() * 2); 
                     } else {
                         zombie.takeDamage(projectile.getDamage());
                     }
@@ -52,12 +52,12 @@ public class CollisionController {
             Plant blockingPlant = null;
 
             for (Plant plant : lane.getPlants()) {
-                // PotatoMine handles its own collision
+                
                 if (plant instanceof com.ldts.pvs.model.entities.plants.impl.PotatoMine) {
                     continue;
                 }
 
-                // Check if plant is adjacent to zombie
+                
                 if (Math.abs(zombie.getPosition().getX() - plant.getPosition().getX()) <= 1 &&
                         zombie.getPosition().getY() == plant.getPosition().getY()) {
                     blockingPlant = plant;
@@ -66,10 +66,10 @@ public class CollisionController {
             }
 
             if (blockingPlant != null) {
-                zombie.setBlocked(true); // Stop zombie
+                zombie.setBlocked(true); 
                 blockingPlant.takeDamage(zombie.getDamage());
             } else {
-                zombie.setBlocked(false); // Resume movement
+                zombie.setBlocked(false); 
             }
         }
     }
@@ -81,7 +81,7 @@ public class CollisionController {
             return;
         }
 
-        // Activate lawnmower if zombie reaches leftmost column
+        
         for (Zombie zombie : lane.getZombies()) {
             if (zombie.getPosition().getX() <= 0 && zombie.isAlive()) {
                 lawnMower.activate();
@@ -97,7 +97,7 @@ public class CollisionController {
             return;
         }
 
-        // Lawnmower kills zombies at same position
+        
         for (Zombie zombie : lane.getZombies()) {
             if (lawnMower.getPosition().equals(zombie.getPosition())) {
                 zombie.die();

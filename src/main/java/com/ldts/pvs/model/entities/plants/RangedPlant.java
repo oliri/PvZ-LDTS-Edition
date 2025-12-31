@@ -4,8 +4,6 @@ import com.ldts.pvs.model.arena.Lane;
 import com.ldts.pvs.model.arena.Position;
 import com.ldts.pvs.model.entities.projectiles.Projectile;
 import com.ldts.pvs.model.entities.projectiles.impl.Pea;
-
-// Base class for plants that shoot projectiles
 public abstract class RangedPlant extends Plant {
     protected int attackDamage;
     protected long fireRate;
@@ -20,14 +18,14 @@ public abstract class RangedPlant extends Plant {
 
     public void setLane(Lane lane) {
         this.lane = lane;
-        this.lastShotTime = System.currentTimeMillis(); // Prevent immediate shooting
+        this.lastShotTime = System.currentTimeMillis(); 
     }
 
     @Override
     public void update(long deltaTime) {
         long currentTime = System.currentTimeMillis();
 
-        // Shoot if zombies in lane and enough time passed
+        
         if (lane != null && !lane.getZombies().isEmpty() && canShoot(currentTime)) {
             Position projectilePos = new Position(position.getX() + 1, position.getY());
             Projectile projectile = createProjectile(projectilePos);
@@ -36,17 +34,17 @@ public abstract class RangedPlant extends Plant {
         }
     }
 
-    // Check if enough time has passed to shoot again
+    
     public boolean canShoot(long currentTime) {
         return (currentTime - lastShotTime) >= fireRate;
     }
 
-    // Update last shot time
+    
     public void shoot(long currentTime) {
         this.lastShotTime = currentTime;
     }
 
-    // Override this to create different projectile types
+    
     protected Projectile createProjectile(Position position) {
         return new Pea(position);
     }

@@ -57,6 +57,6 @@ public abstract class Plant extends GameEntity implements Damageable {
 
     @Override
     public void update(long deltaTime) {
-        // Default: no-op, subclasses override if needed
+        
     }
 }

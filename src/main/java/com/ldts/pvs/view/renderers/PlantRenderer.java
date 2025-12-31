@@ -87,6 +87,6 @@ public class PlantRenderer extends EntityRenderer<Plant> {
             return "red";
         if (plant instanceof WallNut || plant instanceof TallNut)
             return "white";
-        return "green"; // Default plant color
+        return "green"; 
     }
 }
